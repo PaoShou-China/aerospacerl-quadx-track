@@ -29,6 +29,7 @@ from taes_style import (
     SINGLE_COL_W,
     DOUBLE_COL_W,
     save_fig,
+    draw_raincloud,
 )
 
 apply_taes_style()
@@ -723,37 +724,20 @@ def make_fig7_pareto_seeds(e2, e5):
             labels.append(lbl)
             crash_rates.append(cr)
 
-        pos = np.arange(len(methods))
-        vp = ax.violinplot(data_list, positions=pos, widths=0.68, showmeans=False, showmedians=False, showextrema=False)
-        for body, col in zip(vp["bodies"], cols):
-            body.set_facecolor(col)
-            body.set_edgecolor(col)
-            body.set_alpha(0.22)
-            body.set_linewidth(0.85)
+        draw_raincloud(
+            ax,
+            data_list,
+            labels,
+            cols,
+            vertical=True,
+            width=0.62,
+            seed=42,
+            scatter_size=7.0,
+            scatter_alpha=0.42,
+            violin_alpha=0.28,
+        )
 
-        rng = np.random.default_rng(42)
-        for i, (vals, col, cr, body) in enumerate(zip(data_list, cols, crash_rates, vp["bodies"])):
-            # Constrain scatter jitter strictly inside the violin silhouette at each value y
-            verts = body.get_paths()[0].vertices
-            right_mask = verts[:, 0] >= i
-            vy = verts[right_mask, 1]
-            vw = verts[right_mask, 0] - i
-            order_y = np.argsort(vy)
-            half_w = np.interp(vals, vy[order_y], vw[order_y], left=0.02, right=0.02)
-            jitter = rng.uniform(-0.75, 0.75, size=len(vals)) * np.maximum(half_w, 0.015)
-            ax.scatter(
-                i + jitter,
-                vals,
-                color=col,
-                s=7.0,
-                alpha=0.48,
-                edgecolors="none",
-                zorder=3,
-            )
-
-            q25, med, q75 = np.percentile(vals, [25, 50, 75])
-            ax.vlines(i, q25, q75, color=col, lw=3.2, zorder=5)
-            ax.scatter([i], [med], color=COLORS["bg"], edgecolors=col, s=28, linewidths=1.25, zorder=6)
+        for i, cr in enumerate(crash_rates):
             ax.text(
                 i,
                 103.5,
@@ -767,8 +751,6 @@ def make_fig7_pareto_seeds(e2, e5):
 
         ax.axhline(85.0, color=COLORS["constraint"], lw=METHOD_STYLES["constraint"]["linewidth"], ls="--", zorder=2)
         ax.text(3.66, 82.0, "85% Pass", ha="right", va="top", fontsize=8.0, color=COLORS["constraint"], fontweight="bold")
-        ax.set_xticks(pos)
-        ax.set_xticklabels(labels, fontsize=8.5)
         ax.set_xlim(-0.55, 3.72)
         ax.set_ylim(0, 116)
         ax.set_title(title)

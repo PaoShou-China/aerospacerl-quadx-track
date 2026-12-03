@@ -289,12 +289,12 @@ def make_fig1_3d_geometry():
         bbox=bbox_w,
     )
     ax.text2D(
-        0.18,
-        0.74,
+        0.15,
+        0.78,
         "Fixed-offset\n(occluded)",
         transform=ax.transAxes,
         fontsize=8.0,
-        color=COLORS["classical"],
+        color=COLORS["text"],
         ha="center",
         bbox=bbox_w,
     )
@@ -320,8 +320,8 @@ def make_fig1_3d_geometry():
         bbox=bbox_w,
     )
     ax.text2D(
-        0.44,
-        0.65,
+        0.48,
+        0.75,
         r"CBF $h_i(\mathbf{p})\geq 0$",
         transform=ax.transAxes,
         fontsize=8.0,
@@ -336,7 +336,7 @@ def make_fig1_3d_geometry():
         "Solid\ncylinder",
         transform=ax.transAxes,
         fontsize=8.0,
-        color=COLORS["classical"],
+        color=COLORS["text"],
         ha="center",
         bbox=bbox_w,
         zorder=100,
@@ -472,12 +472,12 @@ def make_fig2_visual_framework():
     ax.plot(0.84, 3.64, "s", color=COLORS["target"], ms=3.6, zorder=4)
     ax.text(1.90, 4.14, r"$y_t=1:\ \zeta_t$", fontsize=8.0, color=COLORS["proposed"], ha="center", zorder=4)
     ax.text(1.90, 3.70, r"$y_t=0:\ \mathbf{0}$", fontsize=8.0, color=COLORS["constraint"], ha="center", zorder=4)
-    ax.text(1.46, 3.22, "No target truth", fontsize=8.0, color=COLORS["classical"], ha="center", style="italic", zorder=4)
+    ax.text(1.46, 3.22, "No target truth", fontsize=8.0, color=COLORS["text"], ha="center", style="italic", zorder=4)
 
     card(0.24, 1.00, 2.44, 1.76, r"Obstacle Map $\mathcal{O}$", ec=COLORS["classical"])
     for cx, cy, rr in [(0.82, 1.78, 0.21), (1.42, 2.00, 0.24), (2.02, 1.72, 0.20)]:
         ax.add_patch(Circle((cx, cy), rr, facecolor="#D6E1EC", edgecolor=COLORS["classical"], lw=0.80, zorder=3))
-    ax.text(1.46, 1.18, r"$M$ solid cylinders", fontsize=8.0, color=COLORS["classical"], ha="center", zorder=4)
+    ax.text(1.46, 1.18, r"$M$ solid cylinders", fontsize=8.0, color=COLORS["text"], ha="center", zorder=4)
 
     # ================= ZONE B: M1, M2, M3 + CBF Shield =================
     # M1: Recursive Belief KF
@@ -568,7 +568,7 @@ def make_fig2_visual_framework():
         ax.scatter([lx] * len(lys), lys, s=18, color=nc, edgecolor="white", lw=0.45, zorder=4)
     ax.text(9.78, 3.92, r"$\pi_\theta(\tilde{\mathbf{o}}_t)$", fontsize=9.0, color=COLORS["proposed"], ha="center", fontweight="bold", zorder=4)
     ax.text(9.78, 3.38, r"$\Delta\mathbf{p}_\pi,\ \Delta T_\pi$", fontsize=8.5, color=COLORS["rl_prior"], ha="center", fontweight="bold", zorder=4)
-    ax.text(8.75, 2.78, "44-D belief + LoS features", fontsize=8.0, color=COLORS["classical"], ha="center", zorder=4)
+    ax.text(8.75, 2.78, "44-D belief + LoS features", fontsize=8.0, color=COLORS["text"], ha="center", zorder=4)
 
     # CBF Safety Shield + SE(3)
     card(
@@ -618,7 +618,7 @@ def make_fig2_visual_framework():
         )
     ax.add_patch(Circle((qx, qy), 0.08, facecolor=COLORS["proposed"], zorder=5))
     ax.text(13.18, 1.90, "Thrust/Mass\nDR & Wind", fontsize=8.0, color=COLORS["text"], ha="center", va="center", zorder=4)
-    ax.text(12.58, 1.18, "27 g rigid body + target", fontsize=8.0, color=COLORS["classical"], ha="center", zorder=4)
+    ax.text(12.58, 1.18, "27 g rigid body + target", fontsize=8.0, color=COLORS["text"], ha="center", zorder=4)
 
     # ================= ARROWS =================
     arrow((2.68, 3.99), (3.30, 3.99))   # Obs -> M1
@@ -647,7 +647,7 @@ def make_fig2_visual_framework():
         0.14,
         r"Closed-loop feedback: next 25-D public observation $\mathbf{o}_{t+1}$ (solid: 40 Hz forward pass; dashed: state feedback)",
         fontsize=8.0,
-        color=COLORS["classical"],
+        color=COLORS["text"],
         ha="center",
     )
 
