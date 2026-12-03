@@ -1,0 +1,17 @@
+{
+  "method": "bart_no_imm",
+  "seed": 13,
+  "num_envs": 512,
+  "updates": 60,
+  "steps_per_env": 100,
+  "transitions": 3072000,
+  "alpha_res": 0.35,
+  "prior_kwargs": {
+    "z_clear": 0.75,
+    "k_unc_z": 1.2,
+    "r_safe": 0.4,
+    "ref_alpha": 0.45,
+    "vel_decay_lost": 0.5
+  },
+  "wall_seconds": 414.35306360000686
+}

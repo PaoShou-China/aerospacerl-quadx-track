@@ -1,0 +1,116 @@
+{
+  "task": {
+    "vehicle": "quadx",
+    "task": "quadx_track",
+    "num_envs": 512,
+    "backend": "gpu",
+    "implementation": "fully_tensorized",
+    "task_defaults": "AerospaceRL quadx-track v1",
+    "domain_randomize": {
+      "thrust": [
+        0.8,
+        1.2
+      ],
+      "mass": [
+        0.85,
+        1.15
+      ]
+    }
+  },
+  "provenance": {
+    "git_sha": null,
+    "git_dirty": null,
+    "realism_version": "legacy",
+    "performance_flags": {
+      "performance": false,
+      "AEROSPACE_GENESIS_PERFORMANCE": "1",
+      "AEROSPACE_NATIVE_CAPTURE": "1",
+      "AEROSPACE_SEGMENT_GRAPHS": "1",
+      "AEROSPACE_FUSE": "0"
+    }
+  },
+  "device": "cuda:0",
+  "updates": 60,
+  "algo": "ppo",
+  "transitions": 3072000,
+  "train_wall_seconds": 1499.9613608299987,
+  "train_throughput_steps_per_s": 2048.1,
+  "peak_vram_gib": 0.11,
+  "completed_episodes": 8205,
+  "completed_successes": 317,
+  "physics_step_calls": 123680,
+  "timing": {
+    "init_seconds": 6.74,
+    "bc_seconds": 125.7,
+    "learn_seconds": 1499.96,
+    "sampling_seconds": 1455.55,
+    "reset_seconds": 922.48,
+    "ppo_update_seconds": 6.85,
+    "learn_other_seconds": 37.56,
+    "total_seconds": 1635.53,
+    "basis": "host perf_counter wall clock, no per-step CUDA sync; stage values include host-side kernel launch/submission time, so they rank bottlenecks but are not GPU-only durations"
+  },
+  "note": "Original default tasks on device-resident tensors; NumPy seeded RNG bitstreams and physics engine numerics are not identical to PyFlyt.",
+  "completed_metrics": {
+    "visible_fraction": 0.4610408989849939,
+    "lost_seconds": 4.21356404250457,
+    "max_dropout_seconds": 4.04884931063376,
+    "track_error": 1.8855096216102987,
+    "flight_distance": 39.43126523461304,
+    "collisions": 0.29567336989640464,
+    "out_of_bounds": 0.6647166361974406,
+    "timeouts": 0.0015843997562461913,
+    "fov_loss_steps": 162.26751980499697,
+    "range_loss_steps": 3.2917733089579526,
+    "occlusion_steps": 2.9833028641072517
+  },
+  "experiment_meta": {
+    "project_id": "QUADX-TRACK-TAES-2026",
+    "method": "bc_ppo",
+    "alpha_res": 0.35,
+    "prior_kwargs": {
+      "z_clear": 0.75,
+      "k_unc_z": 1.2,
+      "r_safe": 0.4,
+      "ref_alpha": 0.45,
+      "vel_decay_lost": 0.5
+    },
+    "protocol_version": "v1.0"
+  },
+  "bc_warmstart": {
+    "steps": null,
+    "epochs": 100,
+    "batch_size": 8192,
+    "lr": 0.001,
+    "gamma": 0.99,
+    "fit_critic": true,
+    "select": {
+      "budget": 512,
+      "segments": 8
+    },
+    "bc_val_fraction": 0.0,
+    "transitions": 193024,
+    "wall_seconds": 4.2,
+    "final_actor_mse": 3.76649149984587e-05,
+    "final_train_actor_mse": 3.76649149984587e-05,
+    "final_val_actor_mse": null,
+    "normalizer_mode": "per_batch",
+    "freeze_normalizer": false,
+    "critic_target": "precomputed full-trajectory returns-to-go (selected pairs)",
+    "critic_valid_pairs": 193024,
+    "critic_excluded_pairs": 0,
+    "sample_weighting": false,
+    "sample_weight_mean": null,
+    "final_critic_mse": 4.155187129974365,
+    "collect_wall_seconds": 121.5,
+    "selection": {
+      "budget": 512,
+      "segments": 8,
+      "method": "uniform"
+    },
+    "pairs_collected": 614400,
+    "pairs_selected": 193024,
+    "pairs_val": 0,
+    "fit_wall_seconds": 4.2
+  }
+}

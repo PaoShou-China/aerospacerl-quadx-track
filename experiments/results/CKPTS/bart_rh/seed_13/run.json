@@ -1,0 +1,79 @@
+{
+  "task": {
+    "vehicle": "quadx",
+    "task": "quadx_track",
+    "num_envs": 512,
+    "backend": "gpu",
+    "implementation": "fully_tensorized",
+    "task_defaults": "AerospaceRL quadx-track v1",
+    "domain_randomize": {
+      "thrust": [
+        0.8,
+        1.2
+      ],
+      "mass": [
+        0.85,
+        1.15
+      ]
+    }
+  },
+  "provenance": {
+    "git_sha": "165388cbb51d6339e2d4b8523c56257a37332375",
+    "git_dirty": true,
+    "realism_version": "legacy",
+    "performance_flags": {
+      "performance": false,
+      "AEROSPACE_GENESIS_PERFORMANCE": "1",
+      "AEROSPACE_NATIVE_CAPTURE": "1",
+      "AEROSPACE_SEGMENT_GRAPHS": "1",
+      "AEROSPACE_FUSE": "0"
+    }
+  },
+  "device": "cuda:0",
+  "updates": 60,
+  "algo": "ppo",
+  "transitions": 3072000,
+  "train_wall_seconds": 438.2560126000026,
+  "train_throughput_steps_per_s": 7009.6,
+  "peak_vram_gib": 0.08,
+  "completed_episodes": 2560,
+  "completed_successes": 2153,
+  "physics_step_calls": 36120,
+  "timing": {
+    "init_seconds": 16.61,
+    "learn_seconds": 438.26,
+    "sampling_seconds": 404.06,
+    "reset_seconds": 0.74,
+    "ppo_update_seconds": 7.25,
+    "learn_other_seconds": 26.94,
+    "total_seconds": 454.88,
+    "basis": "host perf_counter wall clock, no per-step CUDA sync; stage values include host-side kernel launch/submission time, so they rank bottlenecks but are not GPU-only durations"
+  },
+  "note": "Original default tasks on device-resident tensors; NumPy seeded RNG bitstreams and physics engine numerics are not identical to PyFlyt.",
+  "completed_metrics": {
+    "visible_fraction": 0.9306910514831543,
+    "lost_seconds": 2.079267692565918,
+    "max_dropout_seconds": 1.8728988647460938,
+    "track_error": 0.6772059440612793,
+    "flight_distance": 31.41514892578125,
+    "collisions": 0.0,
+    "out_of_bounds": 0.0,
+    "timeouts": 0.158984375,
+    "fov_loss_steps": 3.213671875,
+    "range_loss_steps": 0.0,
+    "occlusion_steps": 79.95703125
+  },
+  "experiment_meta": {
+    "project_id": "QUADX-TRACK-TAES-2026",
+    "method": "bart_rh",
+    "alpha_res": 0.35,
+    "prior_kwargs": {
+      "z_clear": 0.75,
+      "k_unc_z": 1.2,
+      "r_safe": 0.4,
+      "ref_alpha": 0.45,
+      "vel_decay_lost": 0.5
+    },
+    "protocol_version": "v1.0"
+  }
+}

@@ -1,0 +1,3171 @@
+{
+  "suite": "e4",
+  "test_seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "num_envs": 128,
+  "results": {
+    "noise_030": {
+      "bart": {
+        "method": "bart",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.828125,
+            "mean_return": 101.37636311848958,
+            "visible_fraction": 0.9237945079803467,
+            "lost_seconds": 2.2721354166666665,
+            "max_dropout_seconds": 2.082939783732096,
+            "track_error": 0.5050486326217651,
+            "flight_distance": 37.991711934407554,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.16927083333333334,
+            "fov_loss_steps": 6.026041666666667,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 84.859375,
+            "control_effort": 1.8968527558916766,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.828125,
+                "mean_return": 101.30050659179688,
+                "visible_fraction": 0.9237402081489563,
+                "lost_seconds": 2.2457032203674316,
+                "max_dropout_seconds": 2.0509753227233887,
+                "track_error": 0.5057213306427002,
+                "flight_distance": 37.92523193359375,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 7.140625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 82.6875,
+                "control_effort": 1.879738682898072
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7890625,
+                "mean_return": 97.7698974609375,
+                "visible_fraction": 0.9091667532920837,
+                "lost_seconds": 2.7249999046325684,
+                "max_dropout_seconds": 2.5648374557495117,
+                "track_error": 0.5032248497009277,
+                "flight_distance": 37.74151611328125,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2109375,
+                "fov_loss_steps": 8.1953125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 100.8046875,
+                "control_effort": 1.8722746071219445
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8671875,
+                "mean_return": 105.05868530273438,
+                "visible_fraction": 0.9384765625,
+                "lost_seconds": 1.845703125,
+                "max_dropout_seconds": 1.6330065727233887,
+                "track_error": 0.5061997175216675,
+                "flight_distance": 38.308387756347656,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1328125,
+                "fov_loss_steps": 2.7421875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 71.0859375,
+                "control_effort": 1.9385449776550134
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8098958333333334,
+            "mean_return": 100.52280680338542,
+            "visible_fraction": 0.9179296493530273,
+            "lost_seconds": 2.4621095657348633,
+            "max_dropout_seconds": 2.2922488848368325,
+            "track_error": 0.42050520579020184,
+            "flight_distance": 30.718373616536457,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.19010416666666666,
+            "fov_loss_steps": 9.994791666666666,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 88.48958333333333,
+            "control_effort": 1.8001514347394307,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 99.1826171875,
+                "visible_fraction": 0.9126172065734863,
+                "lost_seconds": 2.6214845180511475,
+                "max_dropout_seconds": 2.423042058944702,
+                "track_error": 0.42419975996017456,
+                "flight_distance": 30.683307647705078,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1875,
+                "fov_loss_steps": 20.5859375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 84.2734375,
+                "control_effort": 1.7947336811820667
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7734375,
+                "mean_return": 97.51206970214844,
+                "visible_fraction": 0.9057942628860474,
+                "lost_seconds": 2.826172113418579,
+                "max_dropout_seconds": 2.6849558353424072,
+                "track_error": 0.4210573434829712,
+                "flight_distance": 30.858341217041016,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2265625,
+                "fov_loss_steps": 5.28125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 107.765625,
+                "control_effort": 1.786737545132637
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.84375,
+                "mean_return": 104.87373352050781,
+                "visible_fraction": 0.9353774785995483,
+                "lost_seconds": 1.9386720657348633,
+                "max_dropout_seconds": 1.7687487602233887,
+                "track_error": 0.4162585139274597,
+                "flight_distance": 30.61347198486328,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.15625,
+                "fov_loss_steps": 4.1171875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 73.4296875,
+                "control_effort": 1.8189830779035887
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8229166666666666,
+            "mean_return": 99.86297607421875,
+            "visible_fraction": 0.9187429745992025,
+            "lost_seconds": 2.4285157521565757,
+            "max_dropout_seconds": 2.23456605275472,
+            "track_error": 0.5214375654856364,
+            "flight_distance": 39.0538584391276,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.17447916666666666,
+            "fov_loss_steps": 8.9375,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 88.203125,
+            "control_effort": 2.01511184181035,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 98.44100952148438,
+                "visible_fraction": 0.9143538475036621,
+                "lost_seconds": 2.541796922683716,
+                "max_dropout_seconds": 2.3066370487213135,
+                "track_error": 0.5240171551704407,
+                "flight_distance": 38.685394287109375,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 13.5703125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 88.1015625,
+                "control_effort": 1.9882499625363077
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.78125,
+                "mean_return": 96.35531616210938,
+                "visible_fraction": 0.9029102325439453,
+                "lost_seconds": 2.9126956462860107,
+                "max_dropout_seconds": 2.732414960861206,
+                "track_error": 0.5289705395698547,
+                "flight_distance": 39.341888427734375,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.21875,
+                "fov_loss_steps": 10.328125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 106.1796875,
+                "control_effort": 2.004455172965924
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.875,
+                "mean_return": 104.7926025390625,
+                "visible_fraction": 0.93896484375,
+                "lost_seconds": 1.8310546875,
+                "max_dropout_seconds": 1.6646461486816406,
+                "track_error": 0.5113250017166138,
+                "flight_distance": 39.13429260253906,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.125,
+                "fov_loss_steps": 2.9140625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 70.328125,
+                "control_effort": 2.052630389928818
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8203125,
+            "std": 0.00938945644652078
+          },
+          "mean_return": {
+            "mean": 100.58738199869792,
+            "std": 0.7587572426863114
+          },
+          "visible_fraction": {
+            "mean": 0.9201557106441922,
+            "std": 0.0031774217581586957
+          },
+          "lost_seconds": {
+            "mean": 2.3875869115193686,
+            "std": 0.10138501775645052
+          },
+          "max_dropout_seconds": {
+            "mean": 2.2032515737745495,
+            "std": 0.10811115759563321
+          },
+          "track_error": {
+            "mean": 0.4823304679658678,
+            "std": 0.0541656862083505
+          },
+          "flight_distance": {
+            "mean": 35.92131466335721,
+            "std": 4.537067935560518
+          },
+          "collision_rate": {
+            "mean": 0.001736111111111111,
+            "std": 0.0015035163260146505
+          },
+          "cyl_collision_rate": {
+            "mean": 0.001736111111111111,
+            "std": 0.0015035163260146505
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.17795138888888887,
+            "std": 0.010842010413886102
+          },
+          "fov_loss_steps": {
+            "mean": 8.319444444444445,
+            "std": 2.055295269040391
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 87.18402777777777,
+            "std": 2.0182969298659885
+          },
+          "control_effort": {
+            "mean": 1.9040386774804858,
+            "std": 0.107660216671871
+          }
+        }
+      },
+      "bart_no_imm": {
+        "method": "bart_no_imm",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.8359375,
+            "mean_return": 100.15040079752605,
+            "visible_fraction": 0.9223198890686035,
+            "lost_seconds": 2.3304036458333335,
+            "max_dropout_seconds": 2.169396241505941,
+            "track_error": 0.4929811159769694,
+            "flight_distance": 39.66088612874349,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.1640625,
+            "fov_loss_steps": 16.580729166666668,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 76.63541666666667,
+            "control_effort": 2.3093853041860792,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 99.34854125976562,
+                "visible_fraction": 0.9178711175918579,
+                "lost_seconds": 2.4638671875,
+                "max_dropout_seconds": 2.2804641723632812,
+                "track_error": 0.4933251738548279,
+                "flight_distance": 39.25554656982422,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1875,
+                "fov_loss_steps": 21.8046875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 76.75,
+                "control_effort": 2.271156627734502
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 98.57478332519531,
+                "visible_fraction": 0.9156836271286011,
+                "lost_seconds": 2.5294923782348633,
+                "max_dropout_seconds": 2.397846221923828,
+                "track_error": 0.49849802255630493,
+                "flight_distance": 39.83234405517578,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 11.8671875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 89.3125,
+                "control_effort": 2.293385866979758
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.875,
+                "mean_return": 102.52787780761719,
+                "visible_fraction": 0.9334049224853516,
+                "lost_seconds": 1.9978513717651367,
+                "max_dropout_seconds": 1.829878330230713,
+                "track_error": 0.4871201515197754,
+                "flight_distance": 39.89476776123047,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.125,
+                "fov_loss_steps": 16.0703125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 63.84375,
+                "control_effort": 2.3636134178439776
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8489583333333334,
+            "mean_return": 101.00543212890625,
+            "visible_fraction": 0.925501267115275,
+            "lost_seconds": 2.2349608739217124,
+            "max_dropout_seconds": 2.036520004272461,
+            "track_error": 0.4608585437138875,
+            "flight_distance": 37.30139668782552,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.15104166666666666,
+            "fov_loss_steps": 14.71875,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 74.6796875,
+            "control_effort": 2.3046764934559665,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8515625,
+                "mean_return": 101.0461196899414,
+                "visible_fraction": 0.925794243812561,
+                "lost_seconds": 2.2261719703674316,
+                "max_dropout_seconds": 1.981443166732788,
+                "track_error": 0.45974618196487427,
+                "flight_distance": 37.32297134399414,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1484375,
+                "fov_loss_steps": 15.8515625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 73.1953125,
+                "control_effort": 2.277943528046211
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 97.01480865478516,
+                "visible_fraction": 0.9089713096618652,
+                "lost_seconds": 2.7308592796325684,
+                "max_dropout_seconds": 2.5669853687286377,
+                "track_error": 0.46189624071121216,
+                "flight_distance": 37.14646530151367,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1875,
+                "fov_loss_steps": 23.15625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 86.078125,
+                "control_effort": 2.2696944454312327
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8828125,
+                "mean_return": 104.95536804199219,
+                "visible_fraction": 0.9417382478713989,
+                "lost_seconds": 1.7478513717651367,
+                "max_dropout_seconds": 1.561131477355957,
+                "track_error": 0.46093320846557617,
+                "flight_distance": 37.43475341796875,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1171875,
+                "fov_loss_steps": 5.1484375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 64.765625,
+                "control_effort": 2.366391506890456
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.84375,
+            "mean_return": 101.65845743815105,
+            "visible_fraction": 0.9234093030293783,
+            "lost_seconds": 2.286588509877523,
+            "max_dropout_seconds": 2.1285120248794556,
+            "track_error": 0.41953055063883465,
+            "flight_distance": 33.42973836263021,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.15364583333333334,
+            "fov_loss_steps": 11.536458333333334,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 79.92708333333333,
+            "control_effort": 1.9467767669307066,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.84375,
+                "mean_return": 102.87492370605469,
+                "visible_fraction": 0.9300390481948853,
+                "lost_seconds": 2.0654296875,
+                "max_dropout_seconds": 1.8908199071884155,
+                "track_error": 0.42255374789237976,
+                "flight_distance": 33.73479080200195,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1484375,
+                "fov_loss_steps": 9.9140625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 72.703125,
+                "control_effort": 1.9614446688831473
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8046875,
+                "mean_return": 98.82972717285156,
+                "visible_fraction": 0.9106185436248779,
+                "lost_seconds": 2.6814451217651367,
+                "max_dropout_seconds": 2.5769472122192383,
+                "track_error": 0.4234309494495392,
+                "flight_distance": 33.268306732177734,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1953125,
+                "fov_loss_steps": 6.421875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 100.8359375,
+                "control_effort": 1.9275713554273048
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8828125,
+                "mean_return": 103.27072143554688,
+                "visible_fraction": 0.9295703172683716,
+                "lost_seconds": 2.1128907203674316,
+                "max_dropout_seconds": 1.917768955230713,
+                "track_error": 0.41260695457458496,
+                "flight_distance": 33.28611755371094,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1171875,
+                "fov_loss_steps": 18.2734375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 66.2421875,
+                "control_effort": 1.9513142764816682
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8428819444444445,
+            "std": 0.006553675725061432
+          },
+          "mean_return": {
+            "mean": 100.93809678819446,
+            "std": 0.7562798714198805
+          },
+          "visible_fraction": {
+            "mean": 0.923743486404419,
+            "std": 0.001616802543626164
+          },
+          "lost_seconds": {
+            "mean": 2.283984343210856,
+            "std": 0.04777464746666652
+          },
+          "max_dropout_seconds": {
+            "mean": 2.111476090219286,
+            "std": 0.06805652729636733
+          },
+          "track_error": {
+            "mean": 0.4577900701098972,
+            "std": 0.03682129865738972
+          },
+          "flight_distance": {
+            "mean": 36.797340393066406,
+            "std": 3.1460062272664606
+          },
+          "collision_rate": {
+            "mean": 0.0008680555555555555,
+            "std": 0.0015035163260146505
+          },
+          "cyl_collision_rate": {
+            "mean": 0.0008680555555555555,
+            "std": 0.0015035163260146505
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.15625,
+            "std": 0.00688997737256404
+          },
+          "fov_loss_steps": {
+            "mean": 14.278645833333334,
+            "std": 2.5507716123052573
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 77.08072916666667,
+            "std": 2.6518895480229148
+          },
+          "control_effort": {
+            "mean": 2.1869461881909174,
+            "std": 0.20800614511588708
+          }
+        }
+      }
+    },
+    "noise_045": {
+      "bart": {
+        "method": "bart",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.796875,
+            "mean_return": 97.66141764322917,
+            "visible_fraction": 0.9072656631469727,
+            "lost_seconds": 2.7820313771565757,
+            "max_dropout_seconds": 2.612817923227946,
+            "track_error": 0.5081677834192911,
+            "flight_distance": 34.18757883707682,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.203125,
+            "fov_loss_steps": 23.302083333333332,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 87.97916666666667,
+            "control_effort": 1.8714545989947187,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8046875,
+                "mean_return": 98.514892578125,
+                "visible_fraction": 0.910240888595581,
+                "lost_seconds": 2.6927733421325684,
+                "max_dropout_seconds": 2.5556583404541016,
+                "track_error": 0.5088115930557251,
+                "flight_distance": 34.472564697265625,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1953125,
+                "fov_loss_steps": 25.359375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 82.3515625,
+                "control_effort": 1.8644895035525162
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7265625,
+                "mean_return": 91.37327575683594,
+                "visible_fraction": 0.8809765577316284,
+                "lost_seconds": 3.5707030296325684,
+                "max_dropout_seconds": 3.4171743392944336,
+                "track_error": 0.5103667974472046,
+                "flight_distance": 33.752708435058594,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2734375,
+                "fov_loss_steps": 29.9375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 112.890625,
+                "control_effort": 1.825936418523391
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.859375,
+                "mean_return": 103.09608459472656,
+                "visible_fraction": 0.9305795431137085,
+                "lost_seconds": 2.08261775970459,
+                "max_dropout_seconds": 1.8656210899353027,
+                "track_error": 0.5053249597549438,
+                "flight_distance": 34.33746337890625,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.140625,
+                "fov_loss_steps": 14.609375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 68.6953125,
+                "control_effort": 1.9239378749082485
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8046875,
+            "mean_return": 98.7119140625,
+            "visible_fraction": 0.9128602345784506,
+            "lost_seconds": 2.614192803700765,
+            "max_dropout_seconds": 2.473952611287435,
+            "track_error": 0.4619359572728475,
+            "flight_distance": 30.616434733072918,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.1953125,
+            "fov_loss_steps": 19.59375,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 84.97395833333333,
+            "control_effort": 2.041386230157481,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 99.73847198486328,
+                "visible_fraction": 0.9178320169448853,
+                "lost_seconds": 2.465039014816284,
+                "max_dropout_seconds": 2.3529248237609863,
+                "track_error": 0.4598202109336853,
+                "flight_distance": 30.964920043945312,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 27.8125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 70.7890625,
+                "control_effort": 2.054270680596431
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7421875,
+                "mean_return": 93.35228729248047,
+                "visible_fraction": 0.8898111581802368,
+                "lost_seconds": 3.305664300918579,
+                "max_dropout_seconds": 3.1544837951660156,
+                "track_error": 0.4683895707130432,
+                "flight_distance": 30.412796020507812,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2578125,
+                "fov_loss_steps": 20.1484375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 112.078125,
+                "control_effort": 1.9939604074259598
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8515625,
+                "mean_return": 103.04498291015625,
+                "visible_fraction": 0.9309375286102295,
+                "lost_seconds": 2.0718750953674316,
+                "max_dropout_seconds": 1.9144492149353027,
+                "track_error": 0.45759809017181396,
+                "flight_distance": 30.471588134765625,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1484375,
+                "fov_loss_steps": 10.8203125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 72.0546875,
+                "control_effort": 2.075927602450053
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8307291666666666,
+            "mean_return": 100.23105875651042,
+            "visible_fraction": 0.9195632139841715,
+            "lost_seconds": 2.403841018676758,
+            "max_dropout_seconds": 2.2453076044718423,
+            "track_error": 0.5263476371765137,
+            "flight_distance": 35.79491678873698,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.16666666666666666,
+            "fov_loss_steps": 14.3359375,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 81.81770833333333,
+            "control_effort": 2.020725894005866,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 98.27570343017578,
+                "visible_fraction": 0.912966787815094,
+                "lost_seconds": 2.583203077316284,
+                "max_dropout_seconds": 2.459564208984375,
+                "track_error": 0.5298972129821777,
+                "flight_distance": 35.663612365722656,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 23.6171875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 79.7109375,
+                "control_effort": 2.002568451608531
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.796875,
+                "mean_return": 97.25524139404297,
+                "visible_fraction": 0.9059376120567322,
+                "lost_seconds": 2.8218748569488525,
+                "max_dropout_seconds": 2.656047821044922,
+                "track_error": 0.5321358442306519,
+                "flight_distance": 36.07422637939453,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.203125,
+                "fov_loss_steps": 11.234375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 101.640625,
+                "control_effort": 2.0063648121555646
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8828125,
+                "mean_return": 105.1622314453125,
+                "visible_fraction": 0.9397852420806885,
+                "lost_seconds": 1.8064451217651367,
+                "max_dropout_seconds": 1.6203107833862305,
+                "track_error": 0.5170098543167114,
+                "flight_distance": 35.64691162109375,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1171875,
+                "fov_loss_steps": 8.15625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 64.1015625,
+                "control_effort": 2.0532444182535015
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8107638888888888,
+            "std": 0.01772619605613031
+          },
+          "mean_return": {
+            "mean": 98.86813015407988,
+            "std": 1.2919235516150682
+          },
+          "visible_fraction": {
+            "mean": 0.9132297039031982,
+            "std": 0.006157095080865627
+          },
+          "lost_seconds": {
+            "mean": 2.600021733178033,
+            "std": 0.18949301106266025
+          },
+          "max_dropout_seconds": {
+            "mean": 2.4440260463290744,
+            "std": 0.1855738614829913
+          },
+          "track_error": {
+            "mean": 0.49881712595621747,
+            "std": 0.033208315573766925
+          },
+          "flight_distance": {
+            "mean": 33.53297678629557,
+            "std": 2.6505748402703
+          },
+          "collision_rate": {
+            "mean": 0.0008680555555555555,
+            "std": 0.0015035163260146505
+          },
+          "cyl_collision_rate": {
+            "mean": 0.0008680555555555555,
+            "std": 0.0015035163260146505
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.18836805555555555,
+            "std": 0.019195611447479156
+          },
+          "fov_loss_steps": {
+            "mean": 19.077256944444443,
+            "std": 4.505332017008071
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 84.9236111111111,
+            "std": 3.0810377035083234
+          },
+          "control_effort": {
+            "mean": 1.977855574386022,
+            "std": 0.09272317965665315
+          }
+        }
+      },
+      "bart_no_imm": {
+        "method": "bart_no_imm",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.8229166666666666,
+            "mean_return": 97.82699584960938,
+            "visible_fraction": 0.9155945777893066,
+            "lost_seconds": 2.5197264353434243,
+            "max_dropout_seconds": 2.3544867833455405,
+            "track_error": 0.5120666027069092,
+            "flight_distance": 38.86626434326172,
+            "collision_rate": 0.005208333333333333,
+            "cyl_collision_rate": 0.005208333333333333,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.171875,
+            "fov_loss_steps": 29.549479166666668,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 71.23958333333333,
+            "control_effort": 2.520618985285983,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 98.38385009765625,
+                "visible_fraction": 0.9190624952316284,
+                "lost_seconds": 2.390820264816284,
+                "max_dropout_seconds": 2.2007787227630615,
+                "track_error": 0.5173580646514893,
+                "flight_distance": 39.00033187866211,
+                "collision_rate": 0.015625,
+                "cyl_collision_rate": 0.015625,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 25.2265625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 70.40625,
+                "control_effort": 2.5189353823879115
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7890625,
+                "mean_return": 94.92196655273438,
+                "visible_fraction": 0.902298092842102,
+                "lost_seconds": 2.9310543537139893,
+                "max_dropout_seconds": 2.7929608821868896,
+                "track_error": 0.5181447267532349,
+                "flight_distance": 39.054019927978516,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2109375,
+                "fov_loss_steps": 31.8125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 85.4296875,
+                "control_effort": 2.4943901996811233
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.859375,
+                "mean_return": 100.1751708984375,
+                "visible_fraction": 0.9254231452941895,
+                "lost_seconds": 2.2373046875,
+                "max_dropout_seconds": 2.06972074508667,
+                "track_error": 0.5006970167160034,
+                "flight_distance": 38.54444122314453,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.140625,
+                "fov_loss_steps": 31.609375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 57.8828125,
+                "control_effort": 2.5485313737889133
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8385416666666666,
+            "mean_return": 99.45098876953125,
+            "visible_fraction": 0.9225984414418539,
+            "lost_seconds": 2.3180338541666665,
+            "max_dropout_seconds": 2.137951056162516,
+            "track_error": 0.49675766626993817,
+            "flight_distance": 38.095458984375,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.15885416666666666,
+            "fov_loss_steps": 23.799479166666668,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 68.921875,
+            "control_effort": 2.626233254461032,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8359375,
+                "mean_return": 100.97686767578125,
+                "visible_fraction": 0.9281835556030273,
+                "lost_seconds": 2.1544923782348633,
+                "max_dropout_seconds": 1.9392569065093994,
+                "track_error": 0.5022308230400085,
+                "flight_distance": 38.638023376464844,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 16.359375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 69.8203125,
+                "control_effort": 2.626953983977437
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7890625,
+                "mean_return": 94.41294860839844,
+                "visible_fraction": 0.9022680521011353,
+                "lost_seconds": 2.919921875,
+                "max_dropout_seconds": 2.732218027114868,
+                "track_error": 0.4956756830215454,
+                "flight_distance": 37.50251007080078,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.203125,
+                "fov_loss_steps": 33.9921875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 82.8046875,
+                "control_effort": 2.5763912885791314
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.890625,
+                "mean_return": 102.96315002441406,
+                "visible_fraction": 0.9373437166213989,
+                "lost_seconds": 1.8796873092651367,
+                "max_dropout_seconds": 1.7423782348632812,
+                "track_error": 0.4923664927482605,
+                "flight_distance": 38.145843505859375,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.109375,
+                "fov_loss_steps": 21.046875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 54.140625,
+                "control_effort": 2.6753544908265274
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8229166666666666,
+            "mean_return": 98.05564371744792,
+            "visible_fraction": 0.9136018753051758,
+            "lost_seconds": 2.580338637034098,
+            "max_dropout_seconds": 2.4277931849161782,
+            "track_error": 0.46737833817799884,
+            "flight_distance": 35.21565500895182,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.17447916666666666,
+            "fov_loss_steps": 29.875,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 73.33854166666667,
+            "control_effort": 2.4025268629100176,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 97.92854309082031,
+                "visible_fraction": 0.915447473526001,
+                "lost_seconds": 2.501758098602295,
+                "max_dropout_seconds": 2.330854892730713,
+                "track_error": 0.46876025199890137,
+                "flight_distance": 35.27936553955078,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 31.0,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 69.0703125,
+                "control_effort": 2.4088451555588595
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8046875,
+                "mean_return": 96.09684753417969,
+                "visible_fraction": 0.9040234088897705,
+                "lost_seconds": 2.8792967796325684,
+                "max_dropout_seconds": 2.715226173400879,
+                "track_error": 0.4730193018913269,
+                "flight_distance": 35.367515563964844,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1953125,
+                "fov_loss_steps": 28.3203125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 86.8515625,
+                "control_effort": 2.388192377090454
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8515625,
+                "mean_return": 100.14154052734375,
+                "visible_fraction": 0.9213347434997559,
+                "lost_seconds": 2.3599610328674316,
+                "max_dropout_seconds": 2.2372984886169434,
+                "track_error": 0.4603554606437683,
+                "flight_distance": 35.000083923339844,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1484375,
+                "fov_loss_steps": 30.3046875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 64.09375,
+                "control_effort": 2.410543056080739
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.828125,
+            "std": 0.009021097956087904
+          },
+          "mean_return": {
+            "mean": 98.44454277886285,
+            "std": 0.8790734388924244
+          },
+          "visible_fraction": {
+            "mean": 0.9172649648454455,
+            "std": 0.004725166161193994
+          },
+          "lost_seconds": {
+            "mean": 2.4726996421813965,
+            "std": 0.13733021967182146
+          },
+          "max_dropout_seconds": {
+            "mean": 2.3067436748080783,
+            "std": 0.15070390907248735
+          },
+          "track_error": {
+            "mean": 0.49206753571828205,
+            "std": 0.02271031131656169
+          },
+          "flight_distance": {
+            "mean": 37.39245944552951,
+            "std": 1.9241604381262922
+          },
+          "collision_rate": {
+            "mean": 0.003472222222222222,
+            "std": 0.0015035163260146505
+          },
+          "cyl_collision_rate": {
+            "mean": 0.003472222222222222,
+            "std": 0.0015035163260146505
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.16840277777777776,
+            "std": 0.008371224618917497
+          },
+          "fov_loss_steps": {
+            "mean": 27.741319444444446,
+            "std": 3.417611671162611
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 71.16666666666667,
+            "std": 2.2092360085150373
+          },
+          "control_effort": {
+            "mean": 2.5164597008856773,
+            "std": 0.11191117969280769
+          }
+        }
+      }
+    },
+    "dryden_03": {
+      "bart": {
+        "method": "bart",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.7942708333333334,
+            "mean_return": 101.23805745442708,
+            "visible_fraction": 0.9221736590067545,
+            "lost_seconds": 2.331966241200765,
+            "max_dropout_seconds": 2.131768544514974,
+            "track_error": 0.5441881815592448,
+            "flight_distance": 41.56475321451823,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.203125,
+            "fov_loss_steps": 2.5807291666666665,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 90.69791666666667,
+            "control_effort": 1.9367748780895233,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8046875,
+                "mean_return": 101.43475341796875,
+                "visible_fraction": 0.9233505129814148,
+                "lost_seconds": 2.291015625,
+                "max_dropout_seconds": 2.097850799560547,
+                "track_error": 0.5413949489593506,
+                "flight_distance": 41.58564376831055,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1875,
+                "fov_loss_steps": 1.8359375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 89.8046875,
+                "control_effort": 1.9115410130517558
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7578125,
+                "mean_return": 97.76931762695312,
+                "visible_fraction": 0.9081640839576721,
+                "lost_seconds": 2.7550783157348633,
+                "max_dropout_seconds": 2.6171817779541016,
+                "track_error": 0.5336849689483643,
+                "flight_distance": 40.62247085571289,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2421875,
+                "fov_loss_steps": 5.5390625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 104.6640625,
+                "control_effort": 1.8768419398615757
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 104.51010131835938,
+                "visible_fraction": 0.9350063800811768,
+                "lost_seconds": 1.9498047828674316,
+                "max_dropout_seconds": 1.6802730560302734,
+                "track_error": 0.5574846267700195,
+                "flight_distance": 42.48614501953125,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 0.3671875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 77.625,
+                "control_effort": 2.021941681355238
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8203125,
+            "mean_return": 101.7637939453125,
+            "visible_fraction": 0.9169900417327881,
+            "lost_seconds": 2.4902995427449546,
+            "max_dropout_seconds": 2.2692017555236816,
+            "track_error": 0.4046427806218465,
+            "flight_distance": 29.106943766276043,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.1796875,
+            "fov_loss_steps": 6.294270833333333,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 93.31770833333333,
+            "control_effort": 1.2309543781561985,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 99.59492492675781,
+                "visible_fraction": 0.9092317819595337,
+                "lost_seconds": 2.7230467796325684,
+                "max_dropout_seconds": 2.506049633026123,
+                "track_error": 0.4065682888031006,
+                "flight_distance": 29.27840805053711,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1875,
+                "fov_loss_steps": 16.1796875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 92.7421875,
+                "control_effort": 1.2367938453207414
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7734375,
+                "mean_return": 99.27879333496094,
+                "visible_fraction": 0.9064258337020874,
+                "lost_seconds": 2.8072266578674316,
+                "max_dropout_seconds": 2.61659574508667,
+                "track_error": 0.405335009098053,
+                "flight_distance": 28.950397491455078,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2265625,
+                "fov_loss_steps": 2.4921875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 109.796875,
+                "control_effort": 1.215371936832865
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.875,
+                "mean_return": 106.41766357421875,
+                "visible_fraction": 0.9353125095367432,
+                "lost_seconds": 1.9406251907348633,
+                "max_dropout_seconds": 1.684959888458252,
+                "track_error": 0.402025043964386,
+                "flight_distance": 29.092025756835938,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.125,
+                "fov_loss_steps": 0.2109375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 77.4140625,
+                "control_effort": 1.2406973523149887
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.828125,
+            "mean_return": 100.71230061848958,
+            "visible_fraction": 0.923774242401123,
+            "lost_seconds": 2.277539094289144,
+            "max_dropout_seconds": 2.055596351623535,
+            "track_error": 0.5591706037521362,
+            "flight_distance": 43.83997090657552,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.16927083333333334,
+            "fov_loss_steps": 3.5989583333333335,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 87.50260416666667,
+            "control_effort": 2.1651287931772982,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 100.08729553222656,
+                "visible_fraction": 0.9233150482177734,
+                "lost_seconds": 2.2728517055511475,
+                "max_dropout_seconds": 2.066990852355957,
+                "track_error": 0.5678263306617737,
+                "flight_distance": 44.568607330322266,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.171875,
+                "fov_loss_steps": 4.8984375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 86.015625,
+                "control_effort": 2.2206454982577513
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7890625,
+                "mean_return": 97.61122131347656,
+                "visible_fraction": 0.9097460508346558,
+                "lost_seconds": 2.7076170444488525,
+                "max_dropout_seconds": 2.535736083984375,
+                "track_error": 0.5526296496391296,
+                "flight_distance": 43.03107833862305,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2109375,
+                "fov_loss_steps": 5.5859375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 102.71875,
+                "control_effort": 2.0795456718156733
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.875,
+                "mean_return": 104.43838500976562,
+                "visible_fraction": 0.9382616281509399,
+                "lost_seconds": 1.8521485328674316,
+                "max_dropout_seconds": 1.5640621185302734,
+                "track_error": 0.5570558309555054,
+                "flight_distance": 43.92022705078125,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.125,
+                "fov_loss_steps": 0.3125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 73.7734375,
+                "control_effort": 2.19519520945847
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8142361111111112,
+            "std": 0.01772619605613031
+          },
+          "mean_return": {
+            "mean": 101.23805067274304,
+            "std": 0.5257466634442649
+          },
+          "visible_fraction": {
+            "mean": 0.9209793143802218,
+            "std": 0.0035462922880460193
+          },
+          "lost_seconds": {
+            "mean": 2.3666016260782876,
+            "std": 0.11052809380872361
+          },
+          "max_dropout_seconds": {
+            "mean": 2.1521888838873973,
+            "std": 0.10825691589408905
+          },
+          "track_error": {
+            "mean": 0.5026671886444092,
+            "std": 0.08522151529878999
+          },
+          "flight_distance": {
+            "mean": 38.170555962456596,
+            "std": 7.931327342798764
+          },
+          "collision_rate": {
+            "mean": 0.001736111111111111,
+            "std": 0.0015035163260146505
+          },
+          "cyl_collision_rate": {
+            "mean": 0.001736111111111111,
+            "std": 0.0015035163260146505
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.1840277777777778,
+            "std": 0.017339396141873416
+          },
+          "fov_loss_steps": {
+            "mean": 4.157986111111112,
+            "std": 1.9188491263678682
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 90.5060763888889,
+            "std": 2.912294823061252
+          },
+          "control_effort": {
+            "mean": 1.7776193498076733,
+            "std": 0.4869993029327758
+          }
+        }
+      },
+      "bart_no_imm": {
+        "method": "bart_no_imm",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.84375,
+            "mean_return": 101.84641520182292,
+            "visible_fraction": 0.9286060333251953,
+            "lost_seconds": 2.126953125,
+            "max_dropout_seconds": 1.952731450398763,
+            "track_error": 0.4832690159479777,
+            "flight_distance": 39.83836364746094,
+            "collision_rate": 0.005208333333333333,
+            "cyl_collision_rate": 0.005208333333333333,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.15104166666666666,
+            "fov_loss_steps": 7.356770833333333,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 77.72135416666667,
+            "control_effort": 2.0995271179913026,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.828125,
+                "mean_return": 100.88095092773438,
+                "visible_fraction": 0.9259549379348755,
+                "lost_seconds": 2.176758050918579,
+                "max_dropout_seconds": 2.006052017211914,
+                "track_error": 0.4765770733356476,
+                "flight_distance": 39.270263671875,
+                "collision_rate": 0.015625,
+                "cyl_collision_rate": 0.015625,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.15625,
+                "fov_loss_steps": 11.8828125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 75.1875,
+                "control_effort": 2.044704154036008
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.796875,
+                "mean_return": 99.147216796875,
+                "visible_fraction": 0.9172199964523315,
+                "lost_seconds": 2.483398199081421,
+                "max_dropout_seconds": 2.3402299880981445,
+                "track_error": 0.4900347888469696,
+                "flight_distance": 40.055213928222656,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.203125,
+                "fov_loss_steps": 7.625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 91.7109375,
+                "control_effort": 2.1092604691783587
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.90625,
+                "mean_return": 105.51107788085938,
+                "visible_fraction": 0.9426431655883789,
+                "lost_seconds": 1.720703125,
+                "max_dropout_seconds": 1.5119123458862305,
+                "track_error": 0.4831951856613159,
+                "flight_distance": 40.189613342285156,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.09375,
+                "fov_loss_steps": 2.5625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 66.265625,
+                "control_effort": 2.1446167307595414
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.859375,
+            "mean_return": 104.41660563151042,
+            "visible_fraction": 0.9353952407836914,
+            "lost_seconds": 1.9341148138046265,
+            "max_dropout_seconds": 1.747329870859782,
+            "track_error": 0.4263816674550374,
+            "flight_distance": 35.30678049723307,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.13802083333333334,
+            "fov_loss_steps": 3.0494791666666665,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 74.31510416666667,
+            "control_effort": 1.8423535426835427,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.859375,
+                "mean_return": 104.82188415527344,
+                "visible_fraction": 0.9366731643676758,
+                "lost_seconds": 1.899804711341858,
+                "max_dropout_seconds": 1.7152352333068848,
+                "track_error": 0.42074692249298096,
+                "flight_distance": 35.358314514160156,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.140625,
+                "fov_loss_steps": 5.046875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 70.9453125,
+                "control_effort": 1.818543474127849
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.828125,
+                "mean_return": 102.47486877441406,
+                "visible_fraction": 0.927559494972229,
+                "lost_seconds": 2.161133289337158,
+                "max_dropout_seconds": 1.996678352355957,
+                "track_error": 0.4303175210952759,
+                "flight_distance": 35.22306823730469,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 1.4140625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 85.03125,
+                "control_effort": 1.8172829298566406
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.890625,
+                "mean_return": 105.95306396484375,
+                "visible_fraction": 0.9419530630111694,
+                "lost_seconds": 1.7414064407348633,
+                "max_dropout_seconds": 1.530076026916504,
+                "track_error": 0.42808055877685547,
+                "flight_distance": 35.338958740234375,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.109375,
+                "fov_loss_steps": 2.6875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 66.96875,
+                "control_effort": 1.8912342240661382
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8411458333333334,
+            "mean_return": 104.66009521484375,
+            "visible_fraction": 0.9293797810872396,
+            "lost_seconds": 2.1083332697550454,
+            "max_dropout_seconds": 1.9494773546854656,
+            "track_error": 0.37360068162282306,
+            "flight_distance": 29.867691040039062,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.15625,
+            "fov_loss_steps": 3.7578125,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 80.57552083333333,
+            "control_effort": 1.285514396639127,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.828125,
+                "mean_return": 104.22166442871094,
+                "visible_fraction": 0.9292134642601013,
+                "lost_seconds": 2.0927734375,
+                "max_dropout_seconds": 1.913867473602295,
+                "track_error": 0.37627556920051575,
+                "flight_distance": 30.05031967163086,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 4.1484375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 79.5625,
+                "control_effort": 1.2827365183426689
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.796875,
+                "mean_return": 102.51579284667969,
+                "visible_fraction": 0.9192773699760437,
+                "lost_seconds": 2.4216794967651367,
+                "max_dropout_seconds": 2.314450263977051,
+                "track_error": 0.3762774169445038,
+                "flight_distance": 29.95972442626953,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.203125,
+                "fov_loss_steps": 4.453125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 92.4140625,
+                "control_effort": 1.288791781614224
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8984375,
+                "mean_return": 107.24282836914062,
+                "visible_fraction": 0.9396485090255737,
+                "lost_seconds": 1.810546875,
+                "max_dropout_seconds": 1.6201143264770508,
+                "track_error": 0.3682490587234497,
+                "flight_distance": 29.593029022216797,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1015625,
+                "fov_loss_steps": 2.671875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 69.75,
+                "control_effort": 1.2850148899604876
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8480902777777778,
+            "std": 0.009859215878125462
+          },
+          "mean_return": {
+            "mean": 103.6410386827257,
+            "std": 1.5589505678351887
+          },
+          "visible_fraction": {
+            "mean": 0.9311270183987088,
+            "std": 0.0037165794953918623
+          },
+          "lost_seconds": {
+            "mean": 2.0564670695198903,
+            "std": 0.10636837223204935
+          },
+          "max_dropout_seconds": {
+            "mean": 1.8831795586480036,
+            "std": 0.11766053093049415
+          },
+          "track_error": {
+            "mean": 0.4277504550086127,
+            "std": 0.05484697870383191
+          },
+          "flight_distance": {
+            "mean": 35.00427839491102,
+            "std": 4.992214809333647
+          },
+          "collision_rate": {
+            "mean": 0.003472222222222222,
+            "std": 0.0015035163260146505
+          },
+          "cyl_collision_rate": {
+            "mean": 0.003472222222222222,
+            "std": 0.0015035163260146505
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.1484375,
+            "std": 0.009389456446520799
+          },
+          "fov_loss_steps": {
+            "mean": 4.721354166666667,
+            "std": 2.3096536067094804
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 77.5373263888889,
+            "std": 3.1342628921829108
+          },
+          "control_effort": {
+            "mean": 1.7424650191046573,
+            "std": 0.4160979037292436
+          }
+        }
+      }
+    },
+    "dryden_06": {
+      "bart": {
+        "method": "bart",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.8072916666666666,
+            "mean_return": 101.131103515625,
+            "visible_fraction": 0.9219032128651937,
+            "lost_seconds": 2.3429036140441895,
+            "max_dropout_seconds": 2.149477005004883,
+            "track_error": 0.5565745035807291,
+            "flight_distance": 41.790880839029946,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.19270833333333334,
+            "fov_loss_steps": 4.2890625,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 89.42708333333333,
+            "control_effort": 1.9307644260178007,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 102.00160217285156,
+                "visible_fraction": 0.9254556894302368,
+                "lost_seconds": 2.236328125,
+                "max_dropout_seconds": 2.027538776397705,
+                "track_error": 0.5567463040351868,
+                "flight_distance": 42.244117736816406,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 2.0,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 87.453125,
+                "control_effort": 1.9330388280252615
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.765625,
+                "mean_return": 97.54190063476562,
+                "visible_fraction": 0.9075846672058105,
+                "lost_seconds": 2.7724609375,
+                "max_dropout_seconds": 2.650970935821533,
+                "track_error": 0.5434018969535828,
+                "flight_distance": 40.717872619628906,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.234375,
+                "fov_loss_steps": 5.5234375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 105.375,
+                "control_effort": 1.860589067687591
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8359375,
+                "mean_return": 103.84980773925781,
+                "visible_fraction": 0.9326692819595337,
+                "lost_seconds": 2.0199217796325684,
+                "max_dropout_seconds": 1.7699213027954102,
+                "track_error": 0.569575309753418,
+                "flight_distance": 42.41065216064453,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 5.34375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 75.453125,
+                "control_effort": 1.9986653823405505
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8229166666666666,
+            "mean_return": 102.83168538411458,
+            "visible_fraction": 0.9216167132059733,
+            "lost_seconds": 2.351497491200765,
+            "max_dropout_seconds": 2.1309874852498374,
+            "track_error": 0.4277825355529785,
+            "flight_distance": 29.957921346028645,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.17708333333333334,
+            "fov_loss_steps": 2.1223958333333335,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 91.9375,
+            "control_effort": 1.2694091924776634,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 102.18446350097656,
+                "visible_fraction": 0.9192122220993042,
+                "lost_seconds": 2.423633098602295,
+                "max_dropout_seconds": 2.17812442779541,
+                "track_error": 0.4343556761741638,
+                "flight_distance": 30.24350357055664,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1875,
+                "fov_loss_steps": 5.515625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 91.4296875,
+                "control_effort": 1.272930162573854
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.78125,
+                "mean_return": 99.64920043945312,
+                "visible_fraction": 0.9088736772537231,
+                "lost_seconds": 2.7337889671325684,
+                "max_dropout_seconds": 2.555072784423828,
+                "track_error": 0.42700523138046265,
+                "flight_distance": 29.841217041015625,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.21875,
+                "fov_loss_steps": 0.6796875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 108.671875,
+                "control_effort": 1.2605699179818233
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.875,
+                "mean_return": 106.66139221191406,
+                "visible_fraction": 0.9367642402648926,
+                "lost_seconds": 1.8970704078674316,
+                "max_dropout_seconds": 1.6597652435302734,
+                "track_error": 0.4219866991043091,
+                "flight_distance": 29.789043426513672,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.125,
+                "fov_loss_steps": 0.171875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 75.7109375,
+                "control_effort": 1.2747274968773126
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8463541666666666,
+            "mean_return": 101.39241536458333,
+            "visible_fraction": 0.9256749153137207,
+            "lost_seconds": 2.229752699534098,
+            "max_dropout_seconds": 2.003382682800293,
+            "track_error": 0.5703815619150797,
+            "flight_distance": 43.66565958658854,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.15364583333333334,
+            "fov_loss_steps": 3.4947916666666665,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 85.6953125,
+            "control_effort": 2.1187519591632817,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8359375,
+                "mean_return": 101.22358703613281,
+                "visible_fraction": 0.9257291555404663,
+                "lost_seconds": 2.2281250953674316,
+                "max_dropout_seconds": 1.994530200958252,
+                "track_error": 0.582912802696228,
+                "flight_distance": 44.830284118652344,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 4.671875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 84.453125,
+                "control_effort": 2.203731329763929
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 98.14042663574219,
+                "visible_fraction": 0.9118229150772095,
+                "lost_seconds": 2.645312786102295,
+                "max_dropout_seconds": 2.46854829788208,
+                "track_error": 0.5586395263671875,
+                "flight_distance": 42.56916046142578,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1875,
+                "fov_loss_steps": 5.6015625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 100.2109375,
+                "control_effort": 2.0158470499267183
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.890625,
+                "mean_return": 104.813232421875,
+                "visible_fraction": 0.9394726753234863,
+                "lost_seconds": 1.8158202171325684,
+                "max_dropout_seconds": 1.5470695495605469,
+                "track_error": 0.5695923566818237,
+                "flight_distance": 43.5975341796875,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.109375,
+                "fov_loss_steps": 0.2109375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 72.421875,
+                "control_effort": 2.136677497799198
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8255208333333334,
+            "std": 0.019661027175184247
+          },
+          "mean_return": {
+            "mean": 101.78506808810762,
+            "std": 0.9157656871859573
+          },
+          "visible_fraction": {
+            "mean": 0.9230649471282959,
+            "std": 0.00226483353922106
+          },
+          "lost_seconds": {
+            "mean": 2.308051268259684,
+            "std": 0.06794455886604955
+          },
+          "max_dropout_seconds": {
+            "mean": 2.094615724351671,
+            "std": 0.07954914511312905
+          },
+          "track_error": {
+            "mean": 0.5182462003495958,
+            "std": 0.07864740746704935
+          },
+          "flight_distance": {
+            "mean": 38.471487257215706,
+            "std": 7.4323147290174125
+          },
+          "collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "cyl_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.17447916666666666,
+            "std": 0.019661027175184243
+          },
+          "fov_loss_steps": {
+            "mean": 3.3020833333333335,
+            "std": 1.096112899026918
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 89.01996527777777,
+            "std": 3.140944926237734
+          },
+          "control_effort": {
+            "mean": 1.7729751925529154,
+            "std": 0.4461153051380016
+          }
+        }
+      },
+      "bart_no_imm": {
+        "method": "bart_no_imm",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.8411458333333334,
+            "mean_return": 101.74070231119792,
+            "visible_fraction": 0.9272515773773193,
+            "lost_seconds": 2.1798178354899087,
+            "max_dropout_seconds": 2.0022754669189453,
+            "track_error": 0.49524080753326416,
+            "flight_distance": 39.60327911376953,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.15625,
+            "fov_loss_steps": 8.3203125,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 78.87239583333333,
+            "control_effort": 2.057336281819864,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.828125,
+                "mean_return": 100.69462585449219,
+                "visible_fraction": 0.9225619435310364,
+                "lost_seconds": 2.315234422683716,
+                "max_dropout_seconds": 2.106637954711914,
+                "track_error": 0.4968671202659607,
+                "flight_distance": 39.35392761230469,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 11.515625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 81.09375,
+                "control_effort": 2.007132484864366
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8046875,
+                "mean_return": 99.47608947753906,
+                "visible_fraction": 0.9180209040641785,
+                "lost_seconds": 2.4593751430511475,
+                "max_dropout_seconds": 2.325777053833008,
+                "track_error": 0.49597758054733276,
+                "flight_distance": 39.639404296875,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1953125,
+                "fov_loss_steps": 7.734375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 90.640625,
+                "control_effort": 2.055585158020258
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.890625,
+                "mean_return": 105.0513916015625,
+                "visible_fraction": 0.9411718845367432,
+                "lost_seconds": 1.7648439407348633,
+                "max_dropout_seconds": 1.574411392211914,
+                "track_error": 0.492877721786499,
+                "flight_distance": 39.816505432128906,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.109375,
+                "fov_loss_steps": 5.7109375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 64.8828125,
+                "control_effort": 2.109291202574968
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8541666666666666,
+            "mean_return": 104.13165283203125,
+            "visible_fraction": 0.9347821076711019,
+            "lost_seconds": 1.9525389671325684,
+            "max_dropout_seconds": 1.766665776570638,
+            "track_error": 0.44232360521952313,
+            "flight_distance": 35.78407287597656,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.14322916666666666,
+            "fov_loss_steps": 3.5442708333333335,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 74.55729166666667,
+            "control_effort": 1.8618658920567637,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8671875,
+                "mean_return": 104.91187286376953,
+                "visible_fraction": 0.9373307228088379,
+                "lost_seconds": 1.8800780773162842,
+                "max_dropout_seconds": 1.7103524208068848,
+                "track_error": 0.4404180347919464,
+                "flight_distance": 36.00310134887695,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1328125,
+                "fov_loss_steps": 4.71875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 70.484375,
+                "control_effort": 1.8446245736877123
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.828125,
+                "mean_return": 102.40091705322266,
+                "visible_fraction": 0.9283242225646973,
+                "lost_seconds": 2.1382811069488525,
+                "max_dropout_seconds": 1.9789047241210938,
+                "track_error": 0.44298645853996277,
+                "flight_distance": 35.52033615112305,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 1.46875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 84.0625,
+                "control_effort": 1.83096990268173
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8671875,
+                "mean_return": 105.08216857910156,
+                "visible_fraction": 0.9386913776397705,
+                "lost_seconds": 1.8392577171325684,
+                "max_dropout_seconds": 1.6107401847839355,
+                "track_error": 0.44356632232666016,
+                "flight_distance": 35.82878112792969,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1328125,
+                "fov_loss_steps": 4.4453125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 69.125,
+                "control_effort": 1.9100031998008489
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8489583333333334,
+            "mean_return": 104.76085408528645,
+            "visible_fraction": 0.9300866921742758,
+            "lost_seconds": 2.0874999364217124,
+            "max_dropout_seconds": 1.9253889322280884,
+            "track_error": 0.3948592742284139,
+            "flight_distance": 30.338289896647137,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.1484375,
+            "fov_loss_steps": 3.703125,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 79.796875,
+            "control_effort": 1.3060295459025333,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8359375,
+                "mean_return": 104.11163330078125,
+                "visible_fraction": 0.9288797974586487,
+                "lost_seconds": 2.1039063930511475,
+                "max_dropout_seconds": 1.9087895154953003,
+                "track_error": 0.3999066948890686,
+                "flight_distance": 30.5987548828125,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.15625,
+                "fov_loss_steps": 3.984375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 80.171875,
+                "control_effort": 1.3172141967643984
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 103.21897888183594,
+                "visible_fraction": 0.9224739670753479,
+                "lost_seconds": 2.3257811069488525,
+                "max_dropout_seconds": 2.2302703857421875,
+                "track_error": 0.39639514684677124,
+                "flight_distance": 30.373001098632812,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 4.4921875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 88.5390625,
+                "control_effort": 1.300148646881183
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.890625,
+                "mean_return": 106.95195007324219,
+                "visible_fraction": 0.9389063119888306,
+                "lost_seconds": 1.8328123092651367,
+                "max_dropout_seconds": 1.6371068954467773,
+                "track_error": 0.38827598094940186,
+                "flight_distance": 30.043113708496094,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.109375,
+                "fov_loss_steps": 2.6328125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 70.6796875,
+                "control_effort": 1.3007257940620185
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8480902777777778,
+            "std": 0.00655367572506138
+          },
+          "mean_return": {
+            "mean": 103.54440307617188,
+            "std": 1.5934164212314992
+          },
+          "visible_fraction": {
+            "mean": 0.9307067924075657,
+            "std": 0.003803368881779544
+          },
+          "lost_seconds": {
+            "mean": 2.0732855796813965,
+            "std": 0.11430422981501619
+          },
+          "max_dropout_seconds": {
+            "mean": 1.8981100585725572,
+            "std": 0.12015025700114897
+          },
+          "track_error": {
+            "mean": 0.4441412289937337,
+            "std": 0.05021544457929874
+          },
+          "flight_distance": {
+            "mean": 35.241880628797745,
+            "std": 4.656230838674579
+          },
+          "collision_rate": {
+            "mean": 0.0026041666666666665,
+            "std": 0.0
+          },
+          "cyl_collision_rate": {
+            "mean": 0.0026041666666666665,
+            "std": 0.0
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.14930555555555555,
+            "std": 0.006553675725061419
+          },
+          "fov_loss_steps": {
+            "mean": 5.189236111111112,
+            "std": 2.712754721009615
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 77.7421875,
+            "std": 2.796665252454819
+          },
+          "control_effort": {
+            "mean": 1.7417439065930538,
+            "std": 0.38979151017242064
+          }
+        }
+      }
+    },
+    "agile_15x": {
+      "bart": {
+        "method": "bart",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.828125,
+            "mean_return": 101.433349609375,
+            "visible_fraction": 0.9215553601582845,
+            "lost_seconds": 2.333268324534098,
+            "max_dropout_seconds": 2.0989553133646646,
+            "track_error": 0.591100295384725,
+            "flight_distance": 46.89403279622396,
+            "collision_rate": 0.0078125,
+            "cyl_collision_rate": 0.0078125,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.1640625,
+            "fov_loss_steps": 3.3958333333333335,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 89.93489583333333,
+            "control_effort": 1.8321227221213565,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8125,
+                "mean_return": 100.70974731445312,
+                "visible_fraction": 0.9184878468513489,
+                "lost_seconds": 2.417968988418579,
+                "max_dropout_seconds": 2.22733998298645,
+                "track_error": 0.5745226144790649,
+                "flight_distance": 45.95469284057617,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 6.34375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 90.375,
+                "control_effort": 1.734443603703403
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8046875,
+                "mean_return": 99.44921875,
+                "visible_fraction": 0.9154360890388489,
+                "lost_seconds": 2.504101514816284,
+                "max_dropout_seconds": 2.288472890853882,
+                "track_error": 0.5951224565505981,
+                "flight_distance": 46.61282730102539,
+                "collision_rate": 0.015625,
+                "cyl_collision_rate": 0.015625,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 3.0625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 97.1015625,
+                "control_effort": 1.8144260347463812
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8671875,
+                "mean_return": 104.14108276367188,
+                "visible_fraction": 0.9307421445846558,
+                "lost_seconds": 2.0777344703674316,
+                "max_dropout_seconds": 1.781053066253662,
+                "track_error": 0.6036558151245117,
+                "flight_distance": 48.11457824707031,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1328125,
+                "fov_loss_steps": 0.78125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 82.328125,
+                "control_effort": 1.9474985279142856
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8229166666666666,
+            "mean_return": 101.8247578938802,
+            "visible_fraction": 0.9170225461324056,
+            "lost_seconds": 2.4893229802449546,
+            "max_dropout_seconds": 2.17707888285319,
+            "track_error": 0.4810628890991211,
+            "flight_distance": 37.945353190104164,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.17708333333333334,
+            "fov_loss_steps": 13.145833333333334,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 86.42708333333333,
+            "control_effort": 1.3689501309312053,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8203125,
+                "mean_return": 102.62285614013672,
+                "visible_fraction": 0.9206380248069763,
+                "lost_seconds": 2.380859375,
+                "max_dropout_seconds": 2.125777006149292,
+                "track_error": 0.4756309986114502,
+                "flight_distance": 38.314849853515625,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1796875,
+                "fov_loss_steps": 13.9296875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 81.3046875,
+                "control_effort": 1.3800923187782368
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.78125,
+                "mean_return": 98.85538482666016,
+                "visible_fraction": 0.9046028256416321,
+                "lost_seconds": 2.8619141578674316,
+                "max_dropout_seconds": 2.474799394607544,
+                "track_error": 0.4942127466201782,
+                "flight_distance": 38.252227783203125,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.21875,
+                "fov_loss_steps": 15.1953125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 99.28125,
+                "control_effort": 1.3685752354810636
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8671875,
+                "mean_return": 103.99603271484375,
+                "visible_fraction": 0.9258267879486084,
+                "lost_seconds": 2.2251954078674316,
+                "max_dropout_seconds": 1.9306602478027344,
+                "track_error": 0.47334492206573486,
+                "flight_distance": 37.26898193359375,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1328125,
+                "fov_loss_steps": 10.3125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 78.6953125,
+                "control_effort": 1.3581828385343153
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8333333333333334,
+            "mean_return": 100.53759765625,
+            "visible_fraction": 0.919594923655192,
+            "lost_seconds": 2.4054037729899087,
+            "max_dropout_seconds": 2.0795539220174155,
+            "track_error": 0.6114082336425781,
+            "flight_distance": 48.3724110921224,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.1640625,
+            "fov_loss_steps": 8.989583333333334,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 87.2265625,
+            "control_effort": 2.0274057499086484,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8359375,
+                "mean_return": 101.91252136230469,
+                "visible_fraction": 0.9262521862983704,
+                "lost_seconds": 2.192187547683716,
+                "max_dropout_seconds": 1.9113261699676514,
+                "track_error": 0.607297420501709,
+                "flight_distance": 48.525211334228516,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.15625,
+                "fov_loss_steps": 2.5078125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 85.1796875,
+                "control_effort": 2.019586166421262
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.7734375,
+                "mean_return": 95.21687316894531,
+                "visible_fraction": 0.8961718678474426,
+                "lost_seconds": 3.1148440837860107,
+                "max_dropout_seconds": 2.742375135421753,
+                "track_error": 0.6186189651489258,
+                "flight_distance": 47.676387786865234,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.2265625,
+                "fov_loss_steps": 24.2734375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 100.3203125,
+                "control_effort": 1.9701444092392921
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.890625,
+                "mean_return": 104.4833984375,
+                "visible_fraction": 0.9363607168197632,
+                "lost_seconds": 1.9091796875,
+                "max_dropout_seconds": 1.5849604606628418,
+                "track_error": 0.6083083152770996,
+                "flight_distance": 48.91563415527344,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.109375,
+                "fov_loss_steps": 0.1875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 76.1796875,
+                "control_effort": 2.092486674065391
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.828125,
+            "std": 0.00520833333333337
+          },
+          "mean_return": {
+            "mean": 101.2652350531684,
+            "std": 0.6598425928511032
+          },
+          "visible_fraction": {
+            "mean": 0.9193909433152941,
+            "std": 0.002273281050068336
+          },
+          "lost_seconds": {
+            "mean": 2.4093316925896535,
+            "std": 0.07810144241014394
+          },
+          "max_dropout_seconds": {
+            "mean": 2.11852937274509,
+            "std": 0.05162496825157523
+          },
+          "track_error": {
+            "mean": 0.5611904727088081,
+            "std": 0.07013148601317903
+          },
+          "flight_distance": {
+            "mean": 44.40393235948351,
+            "std": 5.641926467245162
+          },
+          "collision_rate": {
+            "mean": 0.003472222222222222,
+            "std": 0.003977930290760278
+          },
+          "cyl_collision_rate": {
+            "mean": 0.003472222222222222,
+            "std": 0.003977930290760278
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.1684027777777778,
+            "std": 0.007517581630073257
+          },
+          "fov_loss_steps": {
+            "mean": 8.510416666666666,
+            "std": 4.892629714257286
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 87.86284722222221,
+            "std": 1.838431619503189
+          },
+          "control_effort": {
+            "mean": 1.7428262009870703,
+            "std": 0.3381883381427522
+          }
+        }
+      },
+      "bart_no_imm": {
+        "method": "bart_no_imm",
+        "n_seeds": 3,
+        "per_train_seed": [
+          {
+            "success_rate": 0.8541666666666666,
+            "mean_return": 102.80777994791667,
+            "visible_fraction": 0.9309469858805338,
+            "lost_seconds": 2.062760512034098,
+            "max_dropout_seconds": 1.8294893900553386,
+            "track_error": 0.5240359306335449,
+            "flight_distance": 45.22660827636719,
+            "collision_rate": 0.005208333333333333,
+            "cyl_collision_rate": 0.005208333333333333,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.140625,
+            "fov_loss_steps": 5.924479166666667,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 76.5859375,
+            "control_effort": 1.9818761471242439,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8515625,
+                "mean_return": 103.20870971679688,
+                "visible_fraction": 0.9316992163658142,
+                "lost_seconds": 2.0490236282348633,
+                "max_dropout_seconds": 1.8400366306304932,
+                "track_error": 0.5200706720352173,
+                "flight_distance": 45.68755340576172,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1484375,
+                "fov_loss_steps": 8.1171875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 73.84375,
+                "control_effort": 1.981203313668569
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8359375,
+                "mean_return": 102.40939331054688,
+                "visible_fraction": 0.9288164973258972,
+                "lost_seconds": 2.1103515625,
+                "max_dropout_seconds": 1.7992169857025146,
+                "track_error": 0.5298000574111938,
+                "flight_distance": 45.573387145996094,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.15625,
+                "fov_loss_steps": 3.2109375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 81.203125,
+                "control_effort": 1.9828460127619716
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.875,
+                "mean_return": 102.80523681640625,
+                "visible_fraction": 0.9323252439498901,
+                "lost_seconds": 2.0289063453674316,
+                "max_dropout_seconds": 1.8492145538330078,
+                "track_error": 0.5222370624542236,
+                "flight_distance": 44.41888427734375,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1171875,
+                "fov_loss_steps": 6.4453125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 74.7109375,
+                "control_effort": 1.9815791149421906
+              }
+            ],
+            "train_seed": 7
+          },
+          {
+            "success_rate": 0.8723958333333334,
+            "mean_return": 105.03031412760417,
+            "visible_fraction": 0.9357703526814779,
+            "lost_seconds": 1.926888147989909,
+            "max_dropout_seconds": 1.6708966890970867,
+            "track_error": 0.49777968724568683,
+            "flight_distance": 43.02997843424479,
+            "collision_rate": 0.0,
+            "cyl_collision_rate": 0.0,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.12760416666666666,
+            "fov_loss_steps": 4.7578125,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 72.31770833333333,
+            "control_effort": 1.8694996867991156,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.8671875,
+                "mean_return": 106.13961029052734,
+                "visible_fraction": 0.9405208230018616,
+                "lost_seconds": 1.7843751907348633,
+                "max_dropout_seconds": 1.5861318111419678,
+                "track_error": 0.49016499519348145,
+                "flight_distance": 42.95680236816406,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1328125,
+                "fov_loss_steps": 3.484375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 67.890625,
+                "control_effort": 1.842401532381773
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8515625,
+                "mean_return": 103.31670379638672,
+                "visible_fraction": 0.9284960627555847,
+                "lost_seconds": 2.1451170444488525,
+                "max_dropout_seconds": 1.820115327835083,
+                "track_error": 0.5054670572280884,
+                "flight_distance": 43.39268493652344,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1484375,
+                "fov_loss_steps": 5.15625,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 80.6484375,
+                "control_effort": 1.8598888536791007
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8984375,
+                "mean_return": 105.63462829589844,
+                "visible_fraction": 0.9382941722869873,
+                "lost_seconds": 1.8511722087860107,
+                "max_dropout_seconds": 1.606442928314209,
+                "track_error": 0.4977070093154907,
+                "flight_distance": 42.740447998046875,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1015625,
+                "fov_loss_steps": 5.6328125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 68.4140625,
+                "control_effort": 1.9062086743364732
+              }
+            ],
+            "train_seed": 13
+          },
+          {
+            "success_rate": 0.8489583333333334,
+            "mean_return": 105.03849283854167,
+            "visible_fraction": 0.9312143325805664,
+            "lost_seconds": 2.0566407839457193,
+            "max_dropout_seconds": 1.8009093602498372,
+            "track_error": 0.44818544387817383,
+            "flight_distance": 38.72955067952474,
+            "collision_rate": 0.0026041666666666665,
+            "cyl_collision_rate": 0.0026041666666666665,
+            "gnd_collision_rate": 0.0,
+            "oob_rate": 0.0,
+            "timeout_fail_rate": 0.1484375,
+            "fov_loss_steps": 4.4453125,
+            "range_loss_steps": 0.0,
+            "occlusion_steps": 77.8203125,
+            "control_effort": 1.40505793634233,
+            "seed_rows": [
+              {
+                "test_seed": 1001,
+                "episodes": 128,
+                "success_rate": 0.828125,
+                "mean_return": 104.81459045410156,
+                "visible_fraction": 0.9315661787986755,
+                "lost_seconds": 2.032226800918579,
+                "max_dropout_seconds": 1.7999986410140991,
+                "track_error": 0.45311152935028076,
+                "flight_distance": 39.22317123413086,
+                "collision_rate": 0.0078125,
+                "cyl_collision_rate": 0.0078125,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1640625,
+                "fov_loss_steps": 3.0078125,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 78.28125,
+                "control_effort": 1.419240379105322
+              },
+              {
+                "test_seed": 1002,
+                "episodes": 128,
+                "success_rate": 0.8515625,
+                "mean_return": 104.41160583496094,
+                "visible_fraction": 0.9272330403327942,
+                "lost_seconds": 2.1830079555511475,
+                "max_dropout_seconds": 1.894919991493225,
+                "track_error": 0.4508005380630493,
+                "flight_distance": 38.87990188598633,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1484375,
+                "fov_loss_steps": 3.8046875,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 83.515625,
+                "control_effort": 1.4078021896382173
+              },
+              {
+                "test_seed": 1003,
+                "episodes": 128,
+                "success_rate": 0.8671875,
+                "mean_return": 105.8892822265625,
+                "visible_fraction": 0.9348437786102295,
+                "lost_seconds": 1.9546875953674316,
+                "max_dropout_seconds": 1.7078094482421875,
+                "track_error": 0.4406442642211914,
+                "flight_distance": 38.08557891845703,
+                "collision_rate": 0.0,
+                "cyl_collision_rate": 0.0,
+                "gnd_collision_rate": 0.0,
+                "oob_rate": 0.0,
+                "timeout_fail_rate": 0.1328125,
+                "fov_loss_steps": 6.5234375,
+                "range_loss_steps": 0.0,
+                "occlusion_steps": 71.6640625,
+                "control_effort": 1.3881312402834496
+              }
+            ],
+            "train_seed": 21
+          }
+        ],
+        "summary": {
+          "success_rate": {
+            "mean": 0.8585069444444445,
+            "std": 0.012306811526699515
+          },
+          "mean_return": {
+            "mean": 104.29219563802083,
+            "std": 1.2855482015851143
+          },
+          "visible_fraction": {
+            "mean": 0.9326438903808594,
+            "std": 0.002710893478614799
+          },
+          "lost_seconds": {
+            "mean": 2.0154298146565757,
+            "std": 0.07674035978578832
+          },
+          "max_dropout_seconds": {
+            "mean": 1.7670984798007543,
+            "std": 0.08452983453707348
+          },
+          "track_error": {
+            "mean": 0.49000035391913516,
+            "std": 0.0385189901932914
+          },
+          "flight_distance": {
+            "mean": 42.328712463378906,
+            "std": 3.304810104316568
+          },
+          "collision_rate": {
+            "mean": 0.0026041666666666665,
+            "std": 0.0026041666666666665
+          },
+          "cyl_collision_rate": {
+            "mean": 0.0026041666666666665,
+            "std": 0.0026041666666666665
+          },
+          "gnd_collision_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "oob_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "timeout_fail_rate": {
+            "mean": 0.13888888888888887,
+            "std": 0.010524614282102558
+          },
+          "fov_loss_steps": {
+            "mean": 5.042534722222222,
+            "std": 0.7796047490971403
+          },
+          "range_loss_steps": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "occlusion_steps": {
+            "mean": 75.57465277777777,
+            "std": 2.887331942434817
+          },
+          "control_effort": {
+            "mean": 1.7521445900885633,
+            "std": 0.3057923741942717
+          }
+        }
+      }
+    }
+  }
+}

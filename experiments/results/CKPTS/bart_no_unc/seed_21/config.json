@@ -1,0 +1,70 @@
+{
+  "num_steps_per_env": 100,
+  "save_interval": 10000000,
+  "obs_groups": {
+    "actor": [
+      "policy"
+    ],
+    "critic": [
+      "policy"
+    ]
+  },
+  "actor": {
+    "class_name": "MLPModel",
+    "hidden_dims": [
+      128,
+      128
+    ],
+    "activation": "tanh",
+    "obs_normalization": true,
+    "distribution_cfg": {
+      "class_name": "BetaDistribution",
+      "action_range": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "critic": {
+    "class_name": "MLPModel",
+    "hidden_dims": [
+      128,
+      128
+    ],
+    "activation": "tanh",
+    "obs_normalization": true
+  },
+  "algorithm": {
+    "class_name": "PPO",
+    "learning_rate": 0.0003,
+    "num_learning_epochs": 5,
+    "num_mini_batches": 4,
+    "schedule": "fixed",
+    "desired_kl": 0.01,
+    "entropy_coef": 0.01,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip_param": 0.2,
+    "value_loss_coef": 1.0,
+    "max_grad_norm": 1.0,
+    "use_clipped_value_loss": true,
+    "normalize_advantage_per_mini_batch": false
+  },
+  "logger": "tensorboard",
+  "env_kwargs": {
+    "domain_randomize": true
+  },
+  "experiment_meta": {
+    "project_id": "QUADX-TRACK-TAES-2026",
+    "method": "bart_no_unc",
+    "alpha_res": 0.35,
+    "prior_kwargs": {
+      "z_clear": 0.75,
+      "k_unc_z": 1.2,
+      "r_safe": 0.4,
+      "ref_alpha": 0.45,
+      "vel_decay_lost": 0.5
+    },
+    "protocol_version": "v1.0"
+  }
+}
