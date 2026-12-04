@@ -24,7 +24,7 @@
 
 本仓库包含基于 [AerospaceRL](https://github.com/PaoShou-China/aerospace-rl-benchmark) 开展的 **遮挡与部分可观测下的微型四旋翼信念感知主动目标跟踪** 实验代码、训练/评测脚本与实验结果，融合多模型信念估计（IMM-KF）、可见性/控制障碍（CBF）视点先验与残差强化学习。
 
-- **作者单位：** 陈东和、龚钰轩、程林（通信作者）、龚胜平、吴迪 — 北京航空航天大学宇航学院。
+- **作者单位：** 陈东和、龚钰轩、程林（通信作者）、龚胜平、武迪 — 北京航空航天大学宇航学院。
 - **上游基准平台：** [PaoShou-China/aerospace-rl-benchmark](https://github.com/PaoShou-China/aerospace-rl-benchmark)（任务 ID：`quadx_track`）。所有实验严格遵守原始基准动力学、观测/动作接口与成功判据，不做私自修改。
 
 ## 快速开始
