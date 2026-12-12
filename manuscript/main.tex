@@ -1,0 +1,458 @@
+\documentclass[10pt,twocolumn]{IEEEtaes}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{dblfloatfix}
+\graphicspath{{images/figures/}{images/authors/}}
+\hypersetup{hypertexnames=false}
+
+% Two-column float-fraction tuning per STYLE.md Section 7.8 (official IEEEtaes.cls
+% 10pt font size, line spacing, and page margins are strictly untouched).
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.78}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.78}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{5pt plus 2pt minus 2pt}
+
+\jvol{XX}
+\jnum{XX}
+\jmonth{XXXXX}
+\paper{XXXXXXX}
+\pubyear{XXXX}
+\doiinfo{TAES.XXXX.Doi Number}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newtheorem{assumption}{Assumption}
+\newtheorem{corollary}{Corollary}
+\newtheorem{property}{Property}
+\newtheorem{proposition}{Proposition}
+
+\setcounter{page}{1}
+
+\title{Belief-Aware Active Target Tracking for Micro-Quadrotors Under Occlusions and Partial Observability}
+
+\author{Donghe Chen$^{1,3,4}$}
+\author{Yuxuan Gong$^{1,3,4}$}
+\author{Lin Cheng$^{1,3,4}$}
+\author{Shengping Gong$^{1,2}$}
+\author{Di Wu$^{1,4}$}
+\affil{(1) School of Astronautics, Beihang University, Beijing 102206, China. (2) State Key Laboratory of High-Efficiency Reusable Aerospace Transportation Technology, Beihang University, Beijing 102206, China. (3) Beijing Key Laboratory of Reusable Space Vehicle System Design, Beijing 102206, China. (4) Key Laboratory of Spacecraft Design Optimization and Dynamic Simulation Technology, Ministry of Education, Beihang University, Beijing 102206, China.}
+
+\receiveddate{Manuscript received XXXXX 00, 0000; revised XXXXX 00, 0000; accepted XXXXX 00, 0000.\\
+This work was supported in part by the National Natural Science Foundation of China under Grant 12572052 and in part by the Beijing Natural Science Foundation under Grant L251013.}
+
+\corresp{Corresponding author: Lin Cheng (e-mail: chenglin5580@buaa.edu.cn).}
+
+\authoraddress{Authors' addresses: Donghe Chen, Yuxuan Gong, Lin Cheng, Shengping Gong, and Di Wu are with the School of Astronautics, Beihang University, Beijing 102206, China; Shengping Gong is also with the State Key Laboratory of High-Efficiency Reusable Aerospace Transportation Technology, Beihang University, Beijing 102206, China; Donghe Chen, Yuxuan Gong, and Lin Cheng are also with the Beijing Key Laboratory of Reusable Space Vehicle System Design, Beihang University, Beijing 102206, China; Donghe Chen, Yuxuan Gong, Lin Cheng, and Di Wu are also with the Key Laboratory of Spacecraft Design Optimization and Dynamic Simulation Technology, Ministry of Education, Beihang University, Beijing 102206, China. E-mail: (chenglin5580@buaa.edu.cn). (Corresponding author: Lin Cheng.)}
+
+\supplementary{Paper code and manuscript artifacts: \url{https://github.com/PaoShou-China/aerospacerl-quadx-track}; upstream benchmark: \url{https://github.com/PaoShou-China/aerospace-rl-benchmark}.}
+
+\begin{document}
+
+\markboth{CHEN ET AL.}{Belief-Aware Active Target Tracking for Micro-Quadrotors Under Occlusions and Partial Observability}
+\maketitle
+
+\begin{abstract}
+Persistent aerial tracking of a maneuvering ground target in cluttered environments couples three competing demands: maintaining line-of-sight (LoS) visibility inside a limited field of view (FoV), avoiding fatal collisions with dual-role occluding structures, and compensating for micro-rotorcraft dynamics uncertainty under partial observability. Classical fixed-offset trackers lose visibility behind occluders and collide with tall structures, whereas memoryless reinforcement learning (RL) policies lose target state immediately upon measurement dropout. We present the Belief-Aware Active Repositioning Tracker (BART), a 40~Hz closed-loop controller operating on noisy, zero-gated onboard observations at angular-rate and collective-thrust level. BART integrates: (i) an online dropout-gated recursive Kalman belief estimator propagating target state and covariance across dropouts; (ii) an analytical 14-candidate receding-horizon visibility- and Control Barrier Function (CBF)-certified active viewpoint prior (\texttt{RH-Vis-CBF}) that anticipates cylinder shadows and certifies discrete-time collision avoidance; and (iii) an upstream CBF-shielded, belief-conditioned residual RL policy (\texttt{BART-RH}) that tightens tracking and shortens dropouts under plant uncertainty. On QuadX-Track, \texttt{RH-Vis-CBF} ($86.7\%$ nominal and domain-randomized) and \texttt{BART-RH} ($85.4\pm 1.1\%$ nominal, $85.6\pm 0.8\%$ domain-randomized, shortest $1.65$--$1.68~\mathrm{s}$ max dropout, $2.7\times$ tighter $0.55~\mathrm{m}$ tracking error) achieve \emph{$0.0\%$ collisions across all nine nominal, randomized, high-noise, Dryden turbulence, agile-target, and unseen nine-cylinder OOD regimes}---outperforming \texttt{CV-KF+SE(3)} ($74.6\%$, $8.3\%$ collisions) and RL baselines (\texttt{PPO-Scratch} $71.1\%$, \texttt{BC-PPO} $65.5\%$, \texttt{Residual-PPO} $76.7\%$, $8.8\%$--$10.1\%$ collisions), with a $+49.2$--$+50.3~\mathrm{pp}$ zero-shot gain on nine-cylinder clutter and $4.00~\mathrm{ms}$ CPU latency ($5.4\times$ faster than 40~Hz).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Active target tracking, micro-quadrotor control, partial observability, occlusion avoidance, interacting multiple model filter, control barrier function, residual reinforcement learning.
+\end{IEEEkeywords}
+
+\section*{Nomenclature}
+
+{\noindent
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{}l @{\ } c @{\ } l@{}}
+$\mathbf{p}, \mathbf{v}, \mathbf{q}, \mathbf{R}$ & = & UAV pos./vel., quaternion, rotation $\mathrm{SO}(3)$ \\
+$\boldsymbol{\omega}_b, \mathbf{v}_b, \mathbf{a}_t$ & = & body rates/vel., command $\in [-1,1]^4$ \\
+$\mathbf{p}_t, \theta_t, s_t, \omega_t$ & = & target position, heading, speed, yaw rate \\
+$\mathcal{O}$ & = & $M$ static cylinders $\{(\mathbf{c}_i, r_i, h_i)\}_{i=1}^{M}$ \\
+$\alpha_{\mathrm{fov}}, [d_{\min}, d_{\max}]$ & = & FoV half-angle (rad), slant range (m) \\
+$y_t, \boldsymbol{\zeta}_t, \mathbf{o}_t$ & = & vis.\ flag, noisy rel.\ meas., 25-D obs. \\
+$\mathbf{b}_t$ & = & belief $(\hat{\mathbf{p}}_t, \hat{\mathbf{v}}_t, \mathbf{P}_t, \boldsymbol{\mu}_t, \tau_{\mathrm{lost}})$ \\
+$\mathbf{p}_{\mathrm{ref}}^{\mathrm{vis}}, h_i(\mathbf{p})$ & = & active viewpoint reference, cylinder CBF \\
+$\Delta\mathbf{p}_\pi, \Delta T_\pi$ & = & upstream viewpoint shift, thrust trim \\
+\end{tabular}
+\par}
+
+\normalsize
+\section{Introduction}
+\label{sec:intro}
+
+Persistent aerial target tracking is essential for autonomous micro-unmanned aerial vehicles (micro-UAVs) in urban surveillance, inspection, and ground-vehicle escort~\cite{papaioannou2023integrated,gao2024adaptive}. Low-altitude structures play a \emph{dual physical role}, simultaneously obstructing optical line of sight (LoS) and posing fatal collision hazards. Under tight payload and compute limits, micro-quadrotors must resolve target uncertainty, occlusions, collision safety, and actuator disturbances in one high-rate feedback loop.
+
+Three coupled challenges govern this task. First, ground targets switch stochastically among straight, turning, and stop-and-go segments; obstacle LoS blockage or camera-cone exit causes complete measurement dropout, forming a strict partially observable Markov decision process (POMDP). Second, fixed tracking standoffs conflict with occlusion avoidance, trapping the UAV in shadows or driving it into tall structures. Third, micro-rotorcraft exhibit tight translational--attitude coupling, motor lag, and gust sensitivity, so mass shifts, thrust sag, and turbulence induce altitude and lateral drift that push targets outside narrow FoV and range bounds~\cite{mobayen2024barrier}.
+
+Prior work addresses subsets of these issues via three paradigms. Classical filtering and geometric control pair Kalman filters with $\mathrm{SE}(3)$ tracking~\cite{lee2010geometric,blom1988imm}, while related aerospace guidance and vibration-suppression methods use analytical transition-domain structure and damping-invariant adaptive filtering to preserve stability margins~\cite{fu2026gravity,jiang2026notch}; however, constant-velocity filters lag during stop-and-go switches and fixed offsets cannot proactively clear LoS. Visibility-aware planners and perception-constrained model predictive controllers (MPC) explicitly model FoV cones, visibility volumes, and Control Barrier Functions (CBFs)~\cite{penin2018vision,jacquet2021motor,han2021fasttracker,ji2022elastic,papaioannou2023integrated,gao2024adaptive,hua2025slotmpc,hague2026occlusion,pan2026robust,yin2026visibility}, but rely on nominal models and continuous forecasts whose open-loop predictions drift and solver latency rises under multi-second dropouts and plant uncertainty. Learning-based active tracking and close-range observation controllers~\cite{zhou2022space,lu2024reinforcement,yu2025fractional,ma2026attention,hu2026rlnna}, neural structure identification and guidance networks~\cite{fu2026wsb,origer2026gcn}, physics-informed action-parameterized RL~\cite{wei2026orbit}, and differentiable-optimization policies~\cite{masnavi2022visibility,masnavi2023vacna,masnavi2024differentiable} adapt well to nonlinear dynamics and domain randomization, yet memoryless RL loses target state upon dropout and reward shaping alone struggles to guarantee hard obstacle clearance at the angular-rate interface.
+
+Two gaps remain: no existing controller jointly integrates online multi-model Bayesian belief propagation across zero-measurement dropouts with analytical visibility-and-CBF certification for dual-role solid occluders, nor embeds hard safety certification \emph{downstream} of a belief-conditioned residual RL policy so active perception never compromises collision safety.
+
+To close these gaps, we propose the \textbf{Belief-Aware Active Repositioning Tracker (BART)}, an onboard $40~\mathrm{Hz}$ closed-loop controller operating on noisy observations, with three contributions: (i) a constrained POMDP formulation and vectorized dropout-gated recursive Kalman belief estimator (supporting calibrated single-model CV-KF and 3-mode IMM-KF) that propagates state, covariance, and dropout age across zero-gated measurements, explaining why tighter dropout covariance calibration outperforms 3-mode mixing under multi-second occlusions; (ii) a closed-form 14-candidate receding-horizon active viewpoint prior (\texttt{RH-Vis-CBF}, extending single-step \texttt{CV-Vis-CBF} and \texttt{IMM-Vis-CBF}) with an unoccludable zenith candidate, uncertainty-driven altitude expansion, and a sequential finite-cylinder CBF filter proving a belief-covariance FoV coverage lower bound and discrete-time policy-independent input-to-state safety (ISSf) at $40~\mathrm{Hz}$; and (iii) an \emph{upstream} CBF-shielded, belief-conditioned residual RL policy (\texttt{BART-RH}) outputting bounded viewpoint shifts and collective thrust trims, validated over five training seeds against classical, prior-only, and RL baselines across nominal, domain-randomized, high-noise, Dryden turbulence, and unseen out-of-distribution (OOD) clutter regimes.
+
+Section~\ref{sec:problem} formulates the dynamics, sensing geometry, and POMDP; Section~\ref{sec:method} presents BART and its safety analysis; Section~\ref{sec:results} reports numerical results; and Section~\ref{sec:conclusion} concludes.
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+We consider a micro-quadrotor tracking a cooperative ground vehicle moving inside a cluttered workspace populated by static vertical structures, as illustrated in Fig.~\ref{fig:geometry}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.98\columnwidth]{fig1_problem_geometry.pdf}
+  \caption{3-D schematic of occlusion-aware active tracking. Dual-role cylinders $(\mathbf{c}_i, r_i, h_i)$ block LoS ($y_t = 0$) and pose collision hazards bounded by CBF shells $h_i(\mathbf{p}) \geq 0$. BART repositions laterally and vertically to keep LoS inside the nadir FoV cone $\alpha_{\mathrm{fov}}$ and slant-range $[d_{\min}, d_{\max}]$.}
+  \label{fig:geometry}
+\end{figure}
+
+\subsection{Six-DoF Quadrotor Dynamics}
+Let $\mathcal{F}_W = \{O_W, x_W, y_W, z_W\}$ denote an inertial East--North--Up (ENU) world frame and $\mathcal{F}_B$ the body-fixed frame. Following standard multirotor rigid-body flight mechanics~\cite{lee2010geometric,mahony2012multirotor}, the quadrotor translational and rotational dynamics are
+\begin{align}
+  \dot{\mathbf{p}} &= \mathbf{v}, \label{eq:pos_dyn}\\
+  m\,\dot{\mathbf{v}} &= -m g\,\mathbf{e}_3 + T_\Sigma \mathbf{R}(\mathbf{q})\mathbf{e}_3 + \mathbf{f}_{\mathrm{aero}}(\mathbf{v} - \mathbf{w}_t), \label{eq:vel_dyn}\\
+  \dot{\mathbf{R}} &= \mathbf{R}[\boldsymbol{\omega}_b]_\times, \label{eq:rot_dyn}\\
+  \mathbf{J}\dot{\boldsymbol{\omega}}_b &= -\boldsymbol{\omega}_b \times (\mathbf{J}\boldsymbol{\omega}_b) + \boldsymbol{\tau}_m, \label{eq:rate_dyn}
+\end{align}
+where $m$ is mass, $\mathbf{J}$ is inertia, $g$ is gravity, $\mathbf{e}_3 = [0,0,1]^\top$, $\mathbf{f}_{\mathrm{aero}}$ is drag under wind $\mathbf{w}_t$, and $(T_\Sigma, \boldsymbol{\tau}_m)$ are collective thrust and torque from four lagged quadratic-thrust rotors.
+
+The outer controller runs at period $\Delta t_\pi$, outputting normalized commands $\mathbf{a}_t \in [-1,1]^4$ mapped to desired body rates $\boldsymbol{\omega}^{\mathrm{cmd}}$ and throttle $T^{\mathrm{cmd}}$. An inner rate PID loop and mixer track $\boldsymbol{\omega}^{\mathrm{cmd}}$ at a higher rate under motor lag and saturation~\cite{tai2023pyflyt}. Under plant uncertainty, mass and thrust scale by unknown episode-constant factors $(k_m, k_T)$.
+
+\subsection{Ground Target Kinematics}
+The ground target moves horizontally at height $z_t$ via a switching unicycle schedule of $N_{\mathrm{seg}}$ segments~\cite{blom1988imm,han2021fasttracker}:
+\begin{equation}
+\begin{aligned}
+  \mathbf{p}_{t,k+1} &= \mathbf{p}_{t,k} + s_k [\cos\theta_{t,k},\; \sin\theta_{t,k},\; 0]^\top \Delta t_\pi, \\
+  \theta_{t,k+1} &= \theta_{t,k} + \omega_k \Delta t_\pi,
+\end{aligned}
+  \label{eq:target_kin}
+\end{equation}
+with modes \emph{straight} ($\omega_k = 0$), \emph{turning} ($s_k > 0, \omega_k \neq 0$), or \emph{stop-and-go} ($s_k = 0, \omega_k = 0$), reflecting specularly at boundary radius $R_{\mathrm{area}}$. Target mode and schedule are unobservable.
+
+\subsection{Sensing and Occlusion Model}
+The workspace contains $M$ grounded vertical cylinders $\mathcal{O} = \{(\mathbf{c}_i, r_i, h_i)\}_{i=1}^{M}$ with center $\mathbf{c}_i \in \mathbb{R}^2$, radius $r_i$, and height $h_i$, each acting as both collision hazard and LoS occluder. Let $\mathbf{s}_i(\mathbf{p}) \in \mathbb{R}^3$ be the closest point on cylinder $\mathcal{C}_i$ to $\mathbf{p}$ (clamping $p_z \in [0, h_i]$ and radially projecting $\mathbf{p}_{xy}$ onto $\mathcal{B}(\mathbf{c}_i, r_i)$). Collision occurs whenever
+\begin{equation}
+  \min_{i \in \{1,\dots,M\}} \|\mathbf{p} - \mathbf{s}_i(\mathbf{p})\| < r_{\mathrm{uav}} \quad \text{or} \quad p_z \le 0,
+  \label{eq:collision}
+\end{equation}
+where $r_{\mathrm{uav}}$ is the airframe radius; any collision or excursion ($\|\mathbf{p}\| > R_{\mathrm{bound}}$) terminates the episode.
+
+Following visibility-constrained tracking models~\cite{penin2018vision,papaioannou2023integrated,hague2026occlusion}, a stabilized nadir camera (optical axis $-\mathbf{e}_3$, half-angle $\alpha_{\mathrm{fov}}$) detects the target ($y_t = 1$) iff:
+\begin{align}
+  \text{FoV:} &\; p_z > z_t \;\land\; \|\mathbf{p}_{xy} - \mathbf{p}_{t,xy}\| \le (p_z - z_t)\tan\alpha_{\mathrm{fov}}, \label{eq:fov}\\
+  \text{Range:} &\; d_{\min} \le \|\mathbf{p} - \mathbf{p}_t\| \le d_{\max}, \label{eq:range}\\
+  \text{LoS:} &\; \mathcal{L}(\mathbf{p}, \mathbf{p}_t) \cap \mathcal{C}_i = \emptyset, \quad \forall i \in \{1,\dots,M\}, \label{eq:los}
+\end{align}
+where $\mathcal{L}(\mathbf{p}, \mathbf{p}_t)$ is the UAV--target segment and $\mathcal{C}_i$ is cylinder $i$'s solid volume. When $y_t = 1$, the sensor returns $\boldsymbol{\zeta}_t = \mathbf{p}_t - \mathbf{p} + \boldsymbol{\varepsilon}_t$, $\boldsymbol{\varepsilon}_t \sim \mathcal{N}(\mathbf{0}, \sigma_m^2 \mathbf{I}_3)$; when $y_t = 0$, $\boldsymbol{\zeta}_t = \mathbf{0}$.
+
+\subsection{Constrained Tracking Objective}
+Every controller receives the 25-D onboard observation
+\begin{equation}
+  \mathbf{o}_t = \big[\boldsymbol{\omega}_b^\top,\; \mathbf{q}^\top,\; \mathbf{v}_b^\top,\; \mathbf{p}^\top,\; \bar{\mathbf{a}}_{t-1}^\top,\; \boldsymbol{\theta}_{\mathrm{mot}}^\top,\; \boldsymbol{\zeta}_t^\top,\; y_t\big]^\top \in \mathbb{R}^{25},
+  \label{eq:obs}
+\end{equation}
+with previous physical command $\bar{\mathbf{a}}_{t-1}$ and four rotor states $\boldsymbol{\theta}_{\mathrm{mot}}$, exposing no ground truth. Over horizon $H$, the objective is to maximize visibility fraction $V_{\mathrm{frac}} = \frac{1}{H}\sum_{k=1}^{H} y_k \ge V_{\mathrm{req}}$ with zero collisions and low tracking error to nominal standoff $\bar{\mathbf{p}}_t = [\mathbf{p}_{t,xy}^\top + \boldsymbol{\delta}^\top,\; z_{\mathrm{ref}}]^\top$.
+
+% Lead-placed double-column Fig. 2 so it lands cleanly at top of Section III page (STYLE.md Section 7.8)
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig2_bart_framework.pdf}
+  \caption{BART closed-loop framework. Zone~A supplies onboard observation $\mathbf{o}_t \in \mathbb{R}^{25}$ and cylinder map $\mathcal{O}$. Zone~B runs three 40~Hz modules: M1 (dropout-gated recursive Kalman filter, default CV-KF with 3-mode IMM-KF variant) propagates belief $\mathbf{b}_t$; M2 selects a 14-candidate occlusion-free viewpoint $\mathbf{p}_{\mathrm{ref}}^{\mathrm{vis}}$ and applies a closed-form finite-cylinder CBF shield; M3 injects an upstream viewpoint shift $\mathbf{S}_p\Delta\mathbf{p}_\pi$ and throttle trim $\alpha_T\Delta T_\pi$. Zone~C drives the 120~Hz inner rate PID and 240~Hz 6-DoF plant.}
+  \label{fig:framework}
+\end{figure*}
+
+\section{Belief-Aware Active Target Tracking}
+\label{sec:method}
+
+Fig.~\ref{fig:framework} shows the BART architecture: from $\mathbf{o}_t$ and $\mathcal{O}$, Module~1 (M1) maintains target belief $\mathbf{b}_t$; Module~2 (M2) computes an occlusion-free viewpoint and CBF shield; and Module~3 (M3) injects an upstream viewpoint shift and collective thrust trim to anticipate occlusions and reject disturbances.
+
+\subsection{Dropout-Gated Recursive Belief Estimation}
+M1 implements a $J$-mode recursive Kalman belief filter~\cite{blom1988imm} over horizontal target state $\mathbf{x}^{(j)} = [p_{t,x}, p_{t,y}, v_{t,x}, v_{t,y}]^\top \in \mathbb{R}^4$:
+\begin{equation}
+  \mathbf{F}_j = \begin{bmatrix} \mathbf{I}_2 & \Delta t_\pi \mathbf{I}_2 \\ \mathbf{0} & \rho_j \mathbf{I}_2 \end{bmatrix}, \qquad
+  \mathbf{Q}_j = q_j \begin{bmatrix} \frac{\Delta t_\pi^3}{3}\mathbf{I}_2 & \frac{\Delta t_\pi^2}{2}\mathbf{I}_2 \\ \frac{\Delta t_\pi^2}{2}\mathbf{I}_2 & \Delta t_\pi \mathbf{I}_2 \end{bmatrix}.
+  \label{eq:imm_models}
+\end{equation}
+Setting $J=1$ ($\rho_1 = 1$, calibrated $q_1$) gives our default constant-velocity belief filter (\texttt{BART-CV}), whereas $J=3$ yields an Interacting Multiple Model filter (\texttt{BART-IMM}) mixing \emph{stationary/braking} ($\rho_1 < 1$, small $q_1$), \emph{cruise} ($\rho_2 = 1$, moderate $q_2$), and \emph{turning} ($\rho_3 \approx 1$, elevated $q_3$). As shown in Section~\ref{sec:results}, under multi-second zero-measurement occlusions, inter-model velocity spread in 3-mode mixing inflates $\operatorname{tr}(\mathbf{P}_{xy})$ faster than a calibrated CV-KF, prompting overly conservative climbs.
+
+At step $k$, given prior weights $\boldsymbol{\mu}_{k-1}$ and Markov transition matrix $\boldsymbol{\Pi}$ (identity for $J=1$), M1 computes predicted weights $c_j = \sum_{i=1}^{J} \mu_{i,k-1}\Pi_{ij}$, conditional weights $\mu_{i|j} = \mu_{i,k-1}\Pi_{ij}/c_j$, and moment-matched mixed priors $(\bar{\mathbf{x}}^{(j)}, \bar{\mathbf{P}}^{(j)})$. Prediction propagates $\mathbf{x}^{(j)}_{k|k-1} = \mathbf{F}_j \bar{\mathbf{x}}^{(j)}$ and $\mathbf{P}^{(j)}_{k|k-1} = \mathbf{F}_j \bar{\mathbf{P}}^{(j)}\mathbf{F}_j^\top + \mathbf{Q}_j$, damping velocity by $\exp(-\lambda_v \Delta t_\pi)$ during dropouts ($y_k = 0$) to prevent runaway coasting if the target halts behind a cylinder. When $y_k = 1$, M1 forms $\mathbf{z}_k = \mathbf{p}_k + \boldsymbol{\zeta}_k$, updates each mode with $\mathbf{H} = [\mathbf{I}_2, \mathbf{0}]$ and $\mathbf{R}_m = \sigma_m^2 \mathbf{I}_2$, and updates $\mu_{j,k} \propto c_j\,\mathcal{N}(\boldsymbol{\nu}_k^{(j)}; \mathbf{0}, \mathbf{S}_k^{(j)})$; when $y_k = 0$, the update is skipped and $\mu_{j,k} = c_j$, expanding $\mathbf{P}_k^{(j)}$ smoothly. Moment-matched fusion produces $(\hat{\mathbf{p}}_k, \hat{\mathbf{v}}_k, \mathbf{P}_k)$ with dropout age $\tau_{\mathrm{lost},k} = 0$ if $y_k = 1$, else $\tau_{\mathrm{lost},k-1} + \Delta t_\pi$.
+
+\subsection{Visibility- and Barrier-Certified Viewpoint Prior}
+To prevent occlusion and collisions without online mixed-integer planning, M2 generates an occlusion-free viewpoint and certifies velocity safety in closed form. Letting $\mathbf{p}_{\mathrm{nom},xy} = \hat{\mathbf{p}}_{t,xy} + \boldsymbol{\delta}$, whenever any cylinder lies within horizontal influence radius of the UAV or target estimate, M2 lifts altitude above nearby structures and scales it with belief uncertainty:
+\begin{equation}
+\begin{aligned}
+  z_{\mathrm{des}} = \operatorname{clip}\!\Big(\max\!\big(&z_{\mathrm{ref}},\; h_{\mathrm{near}} + \Delta z_{\mathrm{clear}}, \\
+  &z_{\mathrm{ref}} + \kappa_P \sqrt{\operatorname{tr}(\mathbf{P}_{xy})}\big),\; z_{\mathrm{ref}},\; z_{\max}\Big).
+\end{aligned}
+  \label{eq:z_des}
+\end{equation}
+This simultaneously clears tall cylinders, opens downward LoS, and widens the nadir FoV radius $(z - z_t)\tan\alpha_{\mathrm{fov}}$ inside $d_{\max}$.
+
+M2 evaluates $K = 14$ candidate viewpoints $\{\mathbf{p}^{(k)}\}_{k=1}^{K}$ at $z_{\mathrm{des}}$: nominal standoff $\mathbf{p}_{\mathrm{nom}}$, an \emph{unoccludable zenith} candidate directly above $\hat{\mathbf{p}}_{t,xy}$, an 8-point outer ring, and a 4-point inner ring, selecting:
+\begin{equation}
+\begin{aligned}
+  \mathbf{p}_{\mathrm{best}} = \arg\min_{k}\!\Big\{
+  & w_{\mathrm{occ}}\Phi_{\mathrm{occ}}(\mathbf{p}^{(k)}, \hat{\mathbf{p}}_t) + w_{\mathrm{col}}\Phi_{\mathrm{col}}(\mathbf{p}^{(k)}) \\
+  & + w_{\mathrm{fov}}\Phi_{\mathrm{fov}}(\mathbf{p}^{(k)}, \hat{\mathbf{p}}_t) + w_{\mathrm{tr}}\|\mathbf{p}^{(k)} - \mathbf{p}\|^2 \\
+  & + w_{\mathrm{nom}}\|\mathbf{p}^{(k)}_{xy} - \mathbf{p}_{\mathrm{nom},xy}\|^2 \Big\},
+\end{aligned}
+  \label{eq:viewpoint_opt}
+\end{equation}
+where $\Phi_{\mathrm{occ}}$, $\Phi_{\mathrm{col}}$, and $\Phi_{\mathrm{fov}}$ penalize ray-cylinder penetration along $\mathcal{L}(\mathbf{p}^{(k)}, \hat{\mathbf{p}}_t)$, cylinder proximity, and FoV/range violations. To anticipate shadows before $y_t = 0$, our receding-horizon extension (\texttt{RH-Vis-CBF} / \texttt{BART-RH}) evaluates $\Phi_{\mathrm{occ}}$ over horizons $\tau \in \{0.0, 0.5, 1.0\}~\mathrm{s}$ ($\hat{\mathbf{p}}_t + \tau\hat{\mathbf{v}}_t$, weights $1.0, 0.65, 0.40$), expands clearance ($\Delta z_{\mathrm{clear}} = 1.8~\mathrm{m}$, $z_{\max} = 10.2~\mathrm{m}$), and prioritizes zenith whenever cylinders lie near the predicted path. Smoothing $\mathbf{p}_{\mathrm{ref},k}^{\mathrm{vis}} = (1-\beta)\mathbf{p}_{\mathrm{ref},k-1}^{\mathrm{vis}} + \beta\mathbf{p}_{\mathrm{best}}$ suppresses reference jumps.
+
+\begin{proposition}[Zenith LoS and FoV Bound]
+\label{prop:fov}
+(a) For any $\mathbf{p}_{t,xy} \notin \bigcup_{i=1}^{M} \mathcal{B}(\mathbf{c}_i, r_i)$ and $z_{\mathrm{des}} > z_t$, the vertical segment from $[\mathbf{p}_{t,xy}^\top, z_{\mathrm{des}}]^\top$ to $\mathbf{p}_t$ is strictly disjoint from all $\mathcal{C}_i$. (b) If $\mathbf{e}_{xy} = \mathbf{p}_{t,xy} - \hat{\mathbf{p}}_{t,xy}$ has $\mathbb{E}[\|\mathbf{e}_{xy}\|^2] = \operatorname{tr}(\mathbf{P}_{xy})$ and the UAV hovers at $[\hat{\mathbf{p}}_{t,xy}^\top, z_{\mathrm{des}}]^\top$ with unsaturated $z_{\mathrm{des}} \ge z_t + \kappa_P\sqrt{\operatorname{tr}(\mathbf{P}_{xy})}$, then
+\begin{equation}
+  \mathbb{P}\!\big(\mathbf{p}_{t,xy} \in \mathrm{FoV}(z_{\mathrm{des}})\big) \ge 1 - \frac{1}{\kappa_P^2 \tan^2\alpha_{\mathrm{fov}}},
+  \label{eq:fov_bound}
+\end{equation}
+tightening to $1 - \exp(-\kappa_P^2\tan^2\alpha_{\mathrm{fov}})$ for $\mathbf{e}_{xy} \sim \mathcal{N}(\mathbf{0}, \sigma^2 \mathbf{I}_2)$.
+\end{proposition}
+\begin{proof}
+(a) The vertical segment projects onto $\mathbf{p}_{t,xy} \notin \mathcal{B}(\mathbf{c}_i, r_i)$ for all $z \in [z_t, z_{\mathrm{des}}]$. (b) The nadir FoV radius satisfies $R_{\mathrm{fov}} = (z_{\mathrm{des}} - z_t)\tan\alpha_{\mathrm{fov}} \ge \kappa_P\sqrt{\operatorname{tr}(\mathbf{P}_{xy})}\tan\alpha_{\mathrm{fov}}$. Markov's inequality on $\|\mathbf{e}_{xy}\|^2$ yields $\mathbb{P}(\|\mathbf{e}_{xy}\|^2 > R_{\mathrm{fov}}^2) \le \operatorname{tr}(\mathbf{P}_{xy})/R_{\mathrm{fov}}^2 \le (\kappa_P\tan\alpha_{\mathrm{fov}})^{-2}$. For $\mathbf{e}_{xy} \sim \mathcal{N}(\mathbf{0},\sigma^2\mathbf{I}_2)$, $\|\mathbf{e}_{xy}\|^2/\sigma^2 \sim \chi_2^2$ with $\operatorname{tr}(\mathbf{P}_{xy}) = 2\sigma^2$, giving $\mathbb{P}(\|\mathbf{e}_{xy}\| \le R_{\mathrm{fov}}) = 1 - \exp(-R_{\mathrm{fov}}^2/(2\sigma^2)) \ge 1 - \exp(-\kappa_P^2\tan^2\alpha_{\mathrm{fov}})$.
+\end{proof}
+
+For closed-form safety certification, given active reference $\mathbf{p}_{\mathrm{ref}}$ and nominal velocity $\mathbf{v}_d = \operatorname{sat}_{v_{\max}}\!\big(-\frac{K_x}{K_v}(\mathbf{p} - \mathbf{p}_{\mathrm{ref}}) + \hat{\mathbf{v}}_t\big)$, M2 defines for each cylinder $i$ the $C^1$ barrier
+\begin{equation}
+  h_i(\mathbf{p}) = \|\mathbf{p} - \mathbf{s}_i(\mathbf{p})\|^2 - (r_{\mathrm{uav}} + r_{\mathrm{safe}})^2,
+  \label{eq:cbf_def}
+\end{equation}
+with safe set $\mathcal{S}_i = \{\mathbf{p} : h_i(\mathbf{p}) \ge 0\}$ and outward gradient $\nabla h_i(\mathbf{p}) = 2(\mathbf{p} - \mathbf{s}_i(\mathbf{p}))$ outside $\mathcal{C}_i$. Enforcing $\nabla h_i(\mathbf{p})^\top \mathbf{v}_d^{\mathrm{safe}} + \gamma_{\mathrm{cbf}} h_i(\mathbf{p}) \ge 0$~\cite{ames2019cbf} without a QP solver, M2 applies sequential half-space projection $\mathcal{P}_{\mathrm{CBF}}$ over active cylinders:
+\begin{equation}
+\begin{aligned}
+  &\mathbf{v}_d^{\mathrm{safe}} \leftarrow \mathbf{v}_d^{\mathrm{safe}} \\
+  &\; + \max\!\left(0,\; \frac{-\nabla h_i(\mathbf{p})^\top \mathbf{v}_d^{\mathrm{safe}} - \gamma_{\mathrm{cbf}} h_i(\mathbf{p})}{\|\nabla h_i(\mathbf{p})\|^2 + \epsilon}\right)\nabla h_i(\mathbf{p}),
+\end{aligned}
+  \label{eq:cbf_proj}
+\end{equation}
+plus a ground barrier $v_{d,z}^{\mathrm{safe}} \ge -\gamma_{\mathrm{cbf}}(p_z - z_{\min})$ and speed saturation. Then $\mathbf{v}_d^{\mathrm{safe}}$ drives the $\mathrm{SE}(3)$ geometric controller $\mathcal{G}_{\mathrm{SE}(3)}$~\cite{lee2010geometric} to output $\mathbf{a}_t \in [-1,1]^4$. Standalone M1+M2 forms our classical priors \texttt{CV-Vis-CBF} ($J=1$), \texttt{IMM-Vis-CBF} ($J=3$), and \texttt{RH-Vis-CBF} ($J=1$, receding-horizon).
+
+\subsection{Barrier-Shielded Residual Policy and Safety Guarantee}
+Because M1+M2 uses nominal $\mathrm{SE}(3)$ gains and fixed scoring weights, M3 adds a belief-conditioned residual policy $\pi_\theta(\Delta\mathbf{a}_t \mid \tilde{\mathbf{o}}_t)$ trained via Proximal Policy Optimization (PPO)~\cite{schulman2017ppo} with a bounded Beta distribution over the 44-D belief-augmented feature
+\begin{equation}
+\begin{aligned}
+  \tilde{\mathbf{o}}_t = \Big[&\underbrace{\mathbf{o}_t}_{25\text{-D}},\; \underbrace{\tfrac{\hat{\mathbf{p}}_t - \mathbf{p}}{5},\; \tfrac{\hat{\mathbf{v}}_t}{2},\; \log\boldsymbol{\sigma}_{xy},\; \boldsymbol{\mu}_t,\; \min\!\big(\tfrac{\tau_{\mathrm{lost}}}{3},1\big)}_{12\text{-D recursive belief}}, \\
+  &\underbrace{\mathbf{g}_{\mathrm{occ}}(\mathbf{p}, \hat{\mathbf{p}}_t, \mathcal{O})}_{7\text{-D local geometry}}\Big] \in \mathbb{R}^{44},
+\end{aligned}
+  \label{eq:bart_obs}
+\end{equation}
+where $\boldsymbol{\sigma}_{xy} = \sqrt{\operatorname{diag}(\mathbf{P}_{xy})}$ and $\mathbf{g}_{\mathrm{occ}}$ encodes unit vector, horizontal/vertical clearance to the nearest cylinder, LoS flag, signed ray clearance, and normalized FoV ratio.
+
+To prevent exploratory rate residuals from overriding \eqref{eq:cbf_proj}, $\Delta\mathbf{a}_t = [\Delta\mathbf{p}_\pi^\top,\; \Delta T_\pi]^\top \in [-1,1]^4$ is injected \emph{upstream} of the CBF shield as a bounded viewpoint shift $\mathbf{p}_{\mathrm{ref}}^{\mathrm{BART}} = \mathbf{p}_{\mathrm{ref}}^{\mathrm{vis}} + \mathbf{S}_p\Delta\mathbf{p}_\pi$ plus throttle trim $\alpha_T \Delta T_\pi$:
+\begin{equation}
+  \mathbf{a}_t = \mathcal{G}_{\mathrm{SE}(3)}\!\Big(\mathcal{P}_{\mathrm{CBF}}\big(\mathbf{v}_d(\mathbf{p}_{\mathrm{ref}}^{\mathrm{BART}})\big),\; \alpha_T \Delta T_\pi\Big).
+  \label{eq:bart_action}
+\end{equation}
+
+\begin{theorem}[Discrete-Time ISSf]
+\label{thm:issf}
+Let cylinder $\mathcal{C}_i$ be active under \eqref{eq:bart_action} with step $\Delta t_\pi$, speed bound $\|\mathbf{v}(t)\| \le v_{\max}$, and step-averaged velocity error $\|\bar{\mathbf{e}}_{v,k}\| \le e_v^{\max}$. For \emph{any} $\Delta\mathbf{p}_\pi \in [-1,1]^3$, if $0 < \gamma_{\mathrm{cbf}}\Delta t_\pi \le 1$ and
+\begin{equation}
+  r_{\mathrm{safe}} \ge \max\!\left(\frac{2 e_v^{\max}}{\gamma_{\mathrm{cbf}}},\; v_{\max}\Delta t_\pi\right),
+  \label{eq:cbf_margin}
+\end{equation}
+then $\mathcal{S}_i^{\mathrm{phys}} = \{\mathbf{p} \in \mathbb{R}^3 : d_i(\mathbf{p}) \ge r_{\mathrm{uav}}\}$ is positively invariant for all $k \ge 0$.
+\end{theorem}
+\begin{proof}
+Let $R = r_{\mathrm{uav}} + r_{\mathrm{safe}}$ and $h_{\min} = r_{\mathrm{uav}}^2 - R^2 = -r_{\mathrm{safe}}(2 r_{\mathrm{uav}} + r_{\mathrm{safe}})$. Since $\mathcal{C}_i$ is closed and convex, $d_i(\mathbf{p}) = \operatorname{dist}(\mathbf{p}, \mathcal{C}_i)$ is $1$-Lipschitz and convex, making $h_i(\mathbf{p}) = d_i(\mathbf{p})^2 - R^2$ globally convex. Assume $d_i(\mathbf{p}_k) \ge r_{\mathrm{uav}}$. \emph{Case~1} ($d_i(\mathbf{p}_k) \ge R$): by $1$-Lipschitzness and \eqref{eq:cbf_margin}, $d_i(\mathbf{p}_{k+1}) \ge d_i(\mathbf{p}_k) - v_{\max}\Delta t_\pi \ge R - r_{\mathrm{safe}} = r_{\mathrm{uav}}$. \emph{Case~2} ($r_{\mathrm{uav}} \le d_i(\mathbf{p}_k) < R$): by convexity of $h_i$, $\mathbf{p}_{k+1} - \mathbf{p}_k = \Delta t_\pi(\mathbf{v}_d^{\mathrm{safe}}(\mathbf{p}_k) + \bar{\mathbf{e}}_{v,k})$, and \eqref{eq:cbf_proj} ($\nabla h_i^\top \mathbf{v}_d^{\mathrm{safe}} \ge -\gamma_{\mathrm{cbf}} h_i$ for any $\Delta\mathbf{p}_\pi$),
+\begin{equation*}
+  h_i(\mathbf{p}_{k+1}) \ge (1 - \gamma_{\mathrm{cbf}}\Delta t_\pi)h_i(\mathbf{p}_k) - 2 d_i(\mathbf{p}_k) e_v^{\max}\Delta t_\pi.
+\end{equation*}
+With $1 - \gamma_{\mathrm{cbf}}\Delta t_\pi \ge 0$, $h_i(\mathbf{p}_k) \ge h_{\min}$, $d_i(\mathbf{p}_k) < R$, and $-h_{\min} > r_{\mathrm{safe}} R$, $h_i(\mathbf{p}_{k+1}) - h_{\min} \ge \Delta t_\pi R (\gamma_{\mathrm{cbf}} r_{\mathrm{safe}} - 2 e_v^{\max}) \ge 0$, hence $d_i(\mathbf{p}_{k+1}) \ge r_{\mathrm{uav}}$.
+\end{proof}
+\begin{remark}[Multi-Cylinder Scope]
+\label{rem:multi}
+Theorem~\ref{thm:issf} extends to multiple active cylinders when $\nabla h_i^\top \nabla h_j \ge 0$, since sequential projection~\eqref{eq:cbf_proj} preserves prior half-spaces; opposing pinch points require a multi-constraint QP (Section~\ref{sec:boundaries}).
+\end{remark}
+Algorithm~\ref{alg:bart} summarizes the 40~Hz closed-loop cycle.
+
+\begin{algorithm}[!t]
+\caption{BART Online 40~Hz Closed-Loop Tracking}
+\label{alg:bart}
+\begin{algorithmic}[1]
+\small
+\Require Observation $\mathbf{o}_t \in \mathbb{R}^{25}$, map $\mathcal{O}$, trained policy $\pi_\theta$
+\State Extract $(\mathbf{p}, \boldsymbol{\zeta}_t, y_t)$ from $\mathbf{o}_t$
+\State Update belief $\mathbf{b}_t = (\hat{\mathbf{p}}_t, \hat{\mathbf{v}}_t, \mathbf{P}_t, \boldsymbol{\mu}_t, \tau_{\mathrm{lost}})$ via \eqref{eq:imm_models} (skip if $y_t = 0$)
+\State Compute $z_{\mathrm{des}}$ via \eqref{eq:z_des} and 14-candidate $\mathbf{p}_{\mathrm{ref}}^{\mathrm{vis}}$ via \eqref{eq:viewpoint_opt}
+\State Assemble 44-D belief feature $\tilde{\mathbf{o}}_t$ via \eqref{eq:bart_obs}; $[\Delta\mathbf{p}_\pi^\top, \Delta T_\pi]^\top \gets \pi_\theta(\tilde{\mathbf{o}}_t)$
+\State Shift $\mathbf{p}_{\mathrm{ref}}^{\mathrm{BART}} \gets \mathbf{p}_{\mathrm{ref}}^{\mathrm{vis}} + \mathbf{S}_p\Delta\mathbf{p}_\pi$ (clip $z \in [4.0, 10.2]~\mathrm{m}$)
+\State Compute $\mathbf{v}_d$ and apply CBF shield $\mathbf{v}_d^{\mathrm{safe}} \gets \mathcal{P}_{\mathrm{CBF}}(\mathbf{v}_d)$ via \eqref{eq:cbf_proj}
+\State Output $\mathbf{a}_t \gets \mathcal{G}_{\mathrm{SE}(3)}(\mathbf{v}_d^{\mathrm{safe}}, \alpha_T\Delta T_\pi) \in [-1,1]^4$
+\end{algorithmic}
+\end{algorithm}
+
+% Lead-placed Table I (parameters) so it lands cleanly at top of Section IV
+\begin{table*}[!t]
+\centering
+\caption{Physical Plant, Sensing Geometry, Dual-Role Cylinder, and Stress-Test Parameters for QuadX-Track Validation.}
+\label{tab:sim_params}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Subsystem & Parameter & Nominal / Range Value & Physical Meaning / Provenance \\
+\midrule
+Quadrotor Plant & Airframe mass / collision radius & $m = 27~\mathrm{g}$, $r_{\mathrm{uav}} = 0.08~\mathrm{m}$ & Crazyflie 2.x class airframe~\cite{tai2023pyflyt} \\
+ & Control / physics frequencies & $40 / 120 / 240~\mathrm{Hz}$ ($\Delta t_\pi = 25~\mathrm{ms}$) & Outer policy / inner rate PID / rigid-body step \\
+ & Domain randomization (DR) & $k_T \in [0.80, 1.20]$, $k_m \in [0.85, 1.15]$ & Battery sag, motor efficiency, payload variance \\
+\midrule
+Sensing \& Target & Nadir FoV / slant-range bounds & $\alpha_{\mathrm{fov}} = 30^\circ$, $d_3 \in [1.5, 12.0]~\mathrm{m}$ & Stabilized downward conical camera geometry \\
+ & Position measurement noise & $\sigma_m = 0.15~\mathrm{m}$ (E4 stress: $0.30, 0.45~\mathrm{m}$) & Isotropic 3-D localization error~\cite{gao2024adaptive} \\
+ & Nominal standoff / horizon & $\boldsymbol{\delta} = [1.5, 0]^\top~\mathrm{m}$, $z_{\mathrm{ref}} = 6.0~\mathrm{m}$, $H = 1200$ & $30~\mathrm{s}$ mission; success if $V_{\mathrm{frac}} \ge 0.85$, no crash \\
+ & Ground target kinematics & $s_k \in [0.4, 1.2]~\mathrm{m/s}$, $|\omega_k| \in [0.3, 1.0]~\mathrm{rad/s}$ & 12 segments ($2$--$5~\mathrm{s}$): straight, turn, stop-go \\
+\midrule
+Dual-Role Cylinders & Static layout ($M=6$, nominal) & Radii $1.0$--$1.2~\mathrm{m}$, heights $4.0$--$6.5~\mathrm{m}$ & Both LoS occluders and fatal solid obstacles \\
+ & Unseen OOD layout ($M=9$, E5) & $+3$ inner cylinders, heights $6.2$--$6.8~\mathrm{m}$ & Zero-shot denser/taller clutter transfer \\
+ & Dryden turbulence (E4) & Moderate severity, scale $0.3, 0.6$ & Low-altitude MIL-F-8785C gust model~\cite{milf8785c} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Numerical Results}
+\label{sec:results}
+
+\subsection{Simulation Setup}
+\label{sec:setup}
+Experiments run on the unmodified open-source \texttt{QuadXTrackEnv} rigid-body benchmark (commit \texttt{165388c}, fidelity L2: 6-DoF dynamics, motor lag, quadratic thrust, drag, and analytic cylinder collision/LoS; no image rendering), with parameters in Table~\ref{tab:sim_params}.
+
+We compare our receding-horizon and single-step BART controllers (\texttt{BART-RH}, \texttt{BART-CV}, \texttt{BART-IMM}) and standalone priors (\texttt{RH-Vis-CBF}, \texttt{CV-Vis-CBF}, \texttt{IMM-Vis-CBF}, tuned on independent validation seed 101) against four baselines sharing the identical 25-D observation and 4-D rate+collective interface: constant-velocity KF with fixed-offset $\mathrm{SE}(3)$ (\texttt{CV-KF+SE(3)}~\cite{lee2010geometric}), memoryless $2\times 128$ $\tanh$ Beta-PPO (\texttt{PPO-Scratch}~\cite{schulman2017ppo}), behavior-cloning warm-started PPO (\texttt{BC-PPO}, initialized from one expert episode plus matched PPO updates), and residual PPO over \texttt{CV-KF+SE(3)} (\texttt{Residual-PPO}).
+All RL methods train under DR+Occlusion across five seeds $\{7, 13, 21, 42, 77\}$ with $512 \times 100 \times 60 = 3.072 \times 10^6$ transitions per seed, and are evaluated deterministically on three held-out test seeds $\{1001, 1002, 1003\} \times 128$ environments ($384$ episodes/seed; $1{,}920$ total per 5-seed learned method in E2--E3, $1{,}152$ across three training seeds in E4--E5). Classical methods report mean $\pm$ std over the three test seeds; learned policies report mean $\pm$ std over training seeds.
+
+% Lead-placed Table II (Main Comparison)
+\input{tables/table1_main_comparison.tex}
+
+\subsection{Comparative Performance and Failure Attribution}
+\label{sec:main_results}
+Table~\ref{tab:main_comparison} compares held-out Nominal and DR+Occlusion performance, and Fig.~\ref{fig:loss_attr} decomposes lost visibility, max dropout, and collision rates under DR+Occlusion. Unshielded baselines exhibit severe fragility: \texttt{CV-KF+SE(3)} collides with tall cylinders ($h_i \in [6.0, 6.5]~\mathrm{m}$) in $8.1\%$ of Nominal and $8.3\%$ of DR+Occlusion episodes ($100\%$ cylinder impacts, $0.0\%$ ground contact), incurring $54.5$ FoV-loss steps and a $2.93~\mathrm{s}$ max dropout. Unshielded RL (\texttt{PPO-Scratch}, \texttt{BC-PPO}, \texttt{Residual-PPO}) suffers $8.8\%$--$10.5\%$ collisions and large cross-seed variance ($\pm 5.9\%$--$7.6\%$ success, $\pm 11.0\%$--$16.2\%$ collisions); \texttt{Residual-PPO} spans $85.2\%$ (best seed) down to $64.4\%$ with $28.4\%$ collisions (worst seed).
+
+Analytical visibility- and CBF-certified viewpoints transform this profile. Single-step \texttt{CV-Vis-CBF} ($J=1$) cuts DR+Occlusion collisions $27.7\times$ ($8.3\%$ to $0.3\%$) and lifts success $+9.5~\mathrm{pp}$ to $84.1\%$. Adding 3-horizon lookahead and shadow-aware zenith elevation (\texttt{RH-Vis-CBF}) reaches $86.7\%$ on both Nominal and DR+Occlusion with \emph{$0.0\%$ collisions across all nine E2--E5 regimes} (including $65.9\%$ on unseen 9-cylinder OOD clutter), at the cost of wider standoff error ($1.49~\mathrm{m}$).
+
+Upstream CBF-shielded residual RL achieves the best balance of safety, dropout reduction, and tracking accuracy. On the single-step prior, \texttt{BART-CV} beats \texttt{CV-Vis-CBF} across all 9/9 regimes ($85.4\pm 0.9\%$ DR+Occlusion). On the receding-horizon prior, \texttt{BART-RH} attains $85.4\pm 1.1\%$ Nominal and $85.6\pm 0.8\%$ DR+Occlusion success with \emph{$0.0\%$ collisions across all nine regimes}, the shortest max dropout ($1.65$--$1.68~\mathrm{s}$), $2.7\times$ tighter tracking error than \texttt{RH-Vis-CBF} ($0.55~\mathrm{m}$ vs.\ $1.49~\mathrm{m}$), and $6.6\times$--$9.5\times$ lower cross-seed spread than unshielded RL (Welch's $t$-test vs.\ \texttt{PPO-Scratch}: $p = 0.0067$; \texttt{BC-PPO}: $p = 0.0016$; \texttt{BART-IMM}: $p = 2.8\times 10^{-4}$; \texttt{Residual-PPO}: $p = 0.0442$ Nominal, $p = 0.0595$ DR+Occlusion). Comparing $J=1$ vs.\ $J=3$ explains why \texttt{BART-CV} outperforms \texttt{BART-IMM} ($85.4\%$ vs.\ $81.6\%$): during multi-second dropouts, inter-model velocity spread in 3-mode IMM inflates $\operatorname{tr}(\mathbf{P}_{xy})$ faster than CV-KF, triggering premature climbs and longer shadows ($89.9$ vs.\ $76.5$ occlusion steps, echoed by \texttt{IMM-Vis-CBF} $81.0\%$ vs.\ \texttt{CV-Vis-CBF} $84.1\%$).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.98\columnwidth]{fig3_loss_attribution.pdf}
+  \caption{Loss-cause breakdown (LoS occlusion, FoV/range exit), max continuous dropout, and cylinder collision rate under DR+Occlusion (E2 held-out mean).}
+  \label{fig:loss_attr}
+\end{figure}
+
+Fig.~\ref{fig:traj} illustrates paired closed-loop trajectories on a representative DR+Occlusion episode (\texttt{ep=75}): \texttt{CV-KF+SE(3)} loses the target behind the $5.0~\mathrm{m}$ cylinder at $t = 5~\mathrm{s}$ ($17.1\%$ visibility); myopic \texttt{CV-Vis-CBF} incurs an $8~\mathrm{s}$ gap ($72.1\%$ visibility, $T_{\mathrm{lost}} = 8.4~\mathrm{s} > 4.5~\mathrm{s}$); unshielded \texttt{Residual-PPO} oscillates and crashes at $t = 25.95~\mathrm{s}$; whereas \texttt{BART-RH} climbs proactively, holding $94.5\%$ visibility ($T_{\mathrm{lost}} = 1.65~\mathrm{s}$) with zero collision risk.
+
+% Lead-placed double-column Fig. 4 (Trajectories + State/Control Waveforms)
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig4_trajectories.pdf}
+  \caption{Paired DR+Occlusion episode (\texttt{ep=75}). (a) Top-down paths showing \texttt{CV-KF+SE(3)} trapped in shadow vs.\ \texttt{BART-RH} clearing the cylinder (dashed: CBF shells; $\times$: \texttt{Residual-PPO} crash). (b) Altitude $z(t)$, lost time $T_{\mathrm{lost}}(t)$ vs.\ $4.5~\mathrm{s}$ budget, and visibility strips (\texttt{BART-RH}: $94.5\%$).}
+  \label{fig:traj}
+\end{figure*}
+
+To verify Theorem~\ref{thm:issf} under extreme clutter, Fig.~\ref{fig:cbf3d} examines an unseen 9-cylinder OOD episode (\texttt{ep=51}). Both unshielded baselines crash: \texttt{CV-KF+SE(3)} enters the red $d_{\min} \le 0.08~\mathrm{m}$ zone at $t = 8.88~\mathrm{s}$, and \texttt{Residual-PPO} drops to $48.5\%$ visibility and crashes at $t = 16.98~\mathrm{s}$. Conversely, \texttt{BART-RH} stays strictly outside the $0.48~\mathrm{m}$ CBF shell ($d_{\min} > 1.3~\mathrm{m}$) with clear downward LoS and $93.9\%$ cumulative visibility.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig6_cbf_3d.pdf}
+  \caption{Verification of Theorem~\ref{thm:issf} on unseen 9-cylinder OOD episode (\texttt{ep=51}). (a) 3-D clearance contrasting \texttt{CV-KF+SE(3)}'s crash against \texttt{BART-RH}'s clear downward LoS rays (teal). (b) Minimum clearance $d_{\min}(t)$ vs.\ collision ($<0.08~\mathrm{m}$) and CBF ($0.48~\mathrm{m}$) shells, plus cumulative visibility $V_{\mathrm{cum}}(t)$ vs.\ $85\%$ threshold.}
+  \label{fig:cbf3d}
+\end{figure*}
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+Fig.~\ref{fig:ablation_robust}(a) isolates each module under DR+Occlusion and the matched $3.072 \times 10^6$-step budget. Removing Visibility+CBF (\texttt{BART-noVisCBF}) causes the steepest drop: success falls $-12.4~\mathrm{pp}$ vs.\ \texttt{BART-RH} (to $73.2 \pm 1.9\%$), collisions rise to $4.7\%$, and FoV-loss steps jump $15.7\times$ ($3.6$ to $56.5$). Disabling covariance altitude lift ($\kappa_P = 0$) on seed 101 drops \texttt{IMM-Vis-CBF} from $81.2\%$ to $73.0\%$ and multiplies FoV exits $9.4\times$. Comparing \texttt{BART-noUnc} against \texttt{BART-IMM} leaves success unchanged ($81.6 \pm 0.9\%$ vs.\ $81.6 \pm 1.1\%$) while doubling FoV exits ($7.1$ vs.\ $3.2$), confirming that $\mathbf{P}_{xy}$ acts primarily through M2's altitude expansion~\eqref{eq:z_des} rather than M3's observation features.
+
+Replacing 3-mode IMM with calibrated CV-KF (\texttt{BART-CV} vs.\ \texttt{BART-IMM}) raises success $+3.8~\mathrm{pp}$ ($85.4\%$ vs.\ $81.6\%$, $p = 4.2\times 10^{-4}$) by curbing dropout covariance inflation ($76.5$ vs.\ $89.9$ occlusion steps). Adding receding-horizon lookahead (\texttt{RH-Vis-CBF}, \texttt{BART-RH}) eliminates residual collisions ($0.3\%$ to $0.0\%$) and cuts max dropout to $1.68~\mathrm{s}$. Removing residual RL from \texttt{BART-CV} (\texttt{CV-Vis-CBF}) reduces success by $-1.3~\mathrm{pp}$ on DR+Occlusion ($84.1\%$ vs.\ $85.4\%$) and $-2.0~\mathrm{pp}$ on Nominal ($83.1\%$ vs.\ $85.1\%$), with larger gaps under gusts and agile targets (Section~\ref{sec:robust_ood}); removing RL from \texttt{BART-RH} (\texttt{RH-Vis-CBF}) retains $86.7\%$ success but degrades tracking error $2.7\times$ ($1.49~\mathrm{m}$ vs.\ $0.55~\mathrm{m}$). Finally, pilot runs confirmed upstream CBF necessity: injecting raw rate residuals downstream of the CBF ($\alpha_{\mathrm{res}} = 0.35$) spiked collisions to $13.5\%$ by iteration 47, whereas upstream shielding held collisions at $0.3\%$ (\texttt{BART-CV}) and $0.0\%$ (\texttt{BART-RH}) across all $1{,}920$ episodes.
+
+% Lead-placed double-column Fig. 5 (E3 Ablation + E4 Robustness + E5 OOD) so it lands cleanly at top of Page 7
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig5_ablation_robustness.pdf}
+  \caption{Mechanism verification and zero-shot stress tests: (a) E3 ablation progression; (b) E4 zero-shot robustness under high noise, MIL-F-8785C Dryden turbulence, and $1.5\times$ agile targets; (c) E5 zero-shot transfer to unseen 9-cylinder clutter and rapid evasive schedules.}
+  \label{fig:ablation_robust}
+\end{figure*}
+
+\subsection{Robustness and Generalization}
+\label{sec:robust_ood}
+All checkpoints are evaluated \emph{zero-shot} (no retraining, $3\times 384 = 1{,}152$ episodes) across five disturbance and OOD regimes in Fig.~\ref{fig:ablation_robust}(b)--(c). Across every stress test, \texttt{RH-Vis-CBF} and \texttt{BART-RH} maintain \emph{$0.0\%$ collisions}, and \texttt{BART-CV} beats \texttt{CV-Vis-CBF} on all 9/9 E2--E5 regimes (sign test $p = 2^{-9} = 0.0020$). Under $2\times$--$3\times$ sensor noise ($\sigma_m \in \{0.30, 0.45\}~\mathrm{m}$~\cite{gao2024adaptive}), \texttt{CV-KF+SE(3)} drops to $67.5\%$ ($8.5\%$ collisions) and \texttt{Residual-PPO} to $74.8\%$ ($10.7\%$ collisions), while \texttt{BART-RH} holds $85.0\%$ and $84.1 \pm 0.3\%$ ($0.0\%$ collisions), matching \texttt{RH-Vis-CBF} ($85.2\%$, $83.9\%$) and beating \texttt{CV-KF+SE(3)} by $+16.6~\mathrm{pp}$. Under MIL-F-8785C Dryden gusts~\cite{milf8785c} ($\mathrm{dryden} \in \{0.3, 0.6\}$), \texttt{BART-RH} ($85.9\%$, $85.1\%$) and \texttt{RH-Vis-CBF} ($87.5\%$, $87.0\%$) sustain $0.0\%$ collisions vs.\ \texttt{Residual-PPO} ($75.3\%$, $75.4\%$; $>10\%$ collisions) and \texttt{CV-KF+SE(3)} ($73.3\%$, $74.2\%$); \texttt{BART-CV} adds $+2.0$--$2.8~\mathrm{pp}$ over \texttt{CV-Vis-CBF}. At $1.5\times$ target agility ($s_k \in [0.6, 1.8]~\mathrm{m/s}$, $|\omega_k| \in [0.45, 1.5]~\mathrm{rad/s}$), \texttt{CV-KF+SE(3)} hits $13.1\%$ collisions ($69.9\%$ success), while \texttt{BART-RH} ($86.8\%$) and \texttt{RH-Vis-CBF} ($87.0\%$) keep $0.0\%$ collisions.
+
+The widest gap appears in zero-shot OOD transfer (E5). Adding three taller inner cylinders ($h_i \in [6.2, 6.8]~\mathrm{m}$, $M=9$) causes \texttt{CV-KF+SE(3)} to crash in $78.9\%$ of episodes ($15.6\%$ success) and \texttt{Residual-PPO} in $41.1\%$ ($36.7\%$ success). Querying $\mathcal{O}$ analytically with shadow lookahead, \texttt{RH-Vis-CBF} ($65.9\%$, $0.0\%$ collisions) and \texttt{BART-RH} ($64.8 \pm 0.7\%$, $0.0\%$ collisions) gain $+49.2$--$+50.3~\mathrm{pp}$ over \texttt{CV-KF+SE(3)} and $+28.1$--$+29.2~\mathrm{pp}$ over \texttt{Residual-PPO}. Under rapid $1.2$--$2.5~\mathrm{s}$ evasive schedules, \texttt{RH-Vis-CBF} ($85.2\%$) and \texttt{BART-RH} ($84.0 \pm 1.0\%$, both $0.0\%$ collisions) outperform \texttt{Residual-PPO} ($69.9\%$, $13.9\%$ collisions) and \texttt{CV-KF+SE(3)} ($68.2\%$, $13.3\%$ collisions) by $>14~\mathrm{pp}$.
+
+Fig.~\ref{fig:pareto} shows episode-level visibility rainclouds over 128 paired episodes. On unseen 9-cylinder clutter, \texttt{CV-KF+SE(3)} and \texttt{Residual-PPO} collapse into bimodal distributions with $57.8\%$ and $62.5\%$ crashes and medians $<55\%$, while \texttt{BART-RH} clusters tightly above $85\%$ with $0.0\%$ crashes and the highest median.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig7_pareto_seeds.pdf}
+  \caption{Effective mission visibility rainclouds (128 paired episodes; crashed episodes receive zero visibility post-impact) under (a) E2 DR+Occlusion and (b) E5 unseen 9-cylinder clutter. \texttt{BART-RH} concentrates above $85\%$ with $0.0\%$ crashes.}
+  \label{fig:pareto}
+\end{figure*}
+
+\subsection{Computational Cost}
+\label{sec:runtime}
+Table~\ref{tab:latency} benchmarks per-step execution latency (500-step mean and P99) on single-environment CPU and batched GPU against the $25~\mathrm{ms}$ (40~Hz) budget. M1 executes $\mathcal{O}(J)$ $4\times 4$ updates, M2 evaluates $K=14$ vectorized candidates against $M$ cylinders ($\mathcal{O}(KM)$) with closed-form CBF projections, and M3 runs a $2\times 128$ MLP ($\approx 2.2 \times 10^4$ FLOPs), avoiding online QP/MIP solvers.
+
+\begin{table}[!t]
+\centering
+\caption{Per-Step Online Execution Latency (ms) vs.\ 25~ms (40~Hz) Control Period (E6, 500-Step Benchmark).}
+\label{tab:latency}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & CPU Mean & CPU P99 & GPU-256 & 40~Hz Margin \\
+\midrule
+CV-KF+SE(3) & 0.97 & 1.45 & 3.42 & $17.2\times$ \\
+IMM-Vis-CBF & 3.23 & 4.10 & 7.26 & $6.1\times$ \\
+BC-PPO (MLP) & 0.12 & 0.18 & 0.32 & $139\times$ \\
+\textbf{BART-IMM} & 4.35 & 5.48 & 9.66 & $4.6\times$ \\
+\textbf{BART-CV} & \textbf{4.00} & \textbf{4.63} & \textbf{8.93} & \textbf{5.4}$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Failure Modes and Operational Boundaries}
+\label{sec:boundaries}
+Inspecting the remaining $14.4\%$ non-collision failures of \texttt{BART-RH} under DR+Occlusion and $1.9\%$ collisions of single-step \texttt{BART-CV} in 9-cylinder clutter highlights key operational limits. Although \texttt{RH-Vis-CBF} and \texttt{BART-RH} achieve $0.0\%$ collisions across all nine regimes, tightly spaced tall columns ($h_i \in [6.2, 6.8]~\mathrm{m}$) can theoretically activate opposing barriers under extreme thrust sag ($k_T \approx 0.80$), where sequential projection~\eqref{eq:cbf_proj} lacks simultaneous feasibility (Remark~\ref{rem:multi}); a compact 2--3-constraint active-set QP would formalize pinch-point invariance at minimal cost.
+
+In non-collision failures, abrupt target reversals inside a cylinder shadow cause dead-reckoning lag for $2$--$4~\mathrm{s}$ until altitude-expanded FoV recaptures the target; an active search spiral for $\tau_{\mathrm{lost}} > 2.5~\mathrm{s}$ could shrink worst-case dropouts. Finally, M2 assumes known static cylinders $\mathcal{O}$ and geometric detection; integrating onboard SLAM occupancy maps and visual-inertial target detectors with false-positive gating is the next step toward physical Crazyflie flight.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We formulated persistent micro-quadrotor tracking amidst dual-role solid cylindrical occluders as a constrained POMDP and introduced BART, a 40~Hz controller combining dropout-gated recursive belief estimation, a 14-candidate receding-horizon visibility- and CBF-certified viewpoint prior, and an upstream CBF-shielded belief-conditioned residual RL policy. Analysis proved discrete-time policy-independent ISSf at 40~Hz (Theorem~\ref{thm:issf}) and a belief-covariance FoV coverage lower bound (Proposition~\ref{prop:fov}). On QuadX-Track, \texttt{RH-Vis-CBF} ($86.7\%$ nominal and DR+Occlusion, $65.9\%$ 9-cylinder OOD) and \texttt{BART-RH} ($85.6\pm 0.8\%$ DR+Occlusion, $1.68~\mathrm{s}$ max dropout, $2.7\times$ tighter $0.55~\mathrm{m}$ tracking error, $64.8\pm 0.7\%$ 9-cylinder OOD) achieved \emph{$0.0\%$ collisions across all nine regimes}, outperforming \texttt{CV-KF+SE(3)} ($74.6\%$, $8.3\%$ collisions) and RL baselines ($65.5\%$--$76.7\%$, $8.8\%$--$10.1\%$ collisions) at $4.00~\mathrm{ms}$ CPU latency ($5.4\times$ faster than 40~Hz). Future work will integrate onboard SLAM occupancy maps and physical Crazyflie flight tests.
+
+\section*{Data and Code Availability}
+Code and evaluation scripts are available at \url{https://github.com/PaoShou-China/aerospacerl-quadx-track}; upstream benchmark environments and baselines are at \url{https://github.com/PaoShou-China/aerospace-rl-benchmark} (commit \texttt{165388c}).
+
+\section*{Acknowledgment}
+The authors acknowledge AI coding and language-editing assistance during script preparation and drafting; all scientific formulations, implementations, evaluations, and claims were verified by the authors.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Donghe.jpg}}]{Donghe Chen} received the B.E.\ degree from Beihang University, Beijing, China, in 2023, where he is currently a graduate student in the School of Astronautics. His interests include system identification, deep reinforcement learning, and real-time optimal control. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Yuxuan.png}}]{Yuxuan Gong} is currently an undergraduate student in the School of Astronautics, Beihang University, Beijing, China. His research interests include deep reinforcement learning, control engineering, and physical AI. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Lynn.jpg}}]{Lin Cheng} received the Ph.D.\ degree in automation science and electrical engineering from Beihang University, Beijing, China, in 2017, where he is an Associate Professor in the School of Astronautics. His interests include guidance and control, trajectory optimization, deep RL, and real-time optimal control. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Gong.jpg}}]{Shengping Gong} received the B.S.\ degree from NUDT, Changsha, China, in 2004, and the Ph.D.\ degree from Tsinghua University, Beijing, China, in 2008. He is a Professor in the School of Astronautics, Beihang University. His interests include spacecraft dynamics and control, trajectory optimization, solar sails, and celestial mechanics. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{wudi.png}}]{Di Wu} received the Ph.D.\ degree from Tsinghua University in 2022. He is an Associate Professor at Beihang University, focusing on low-thrust trajectory optimization and mission design. E-mail: wudi2025@buaa.edu.cn \end{IEEEbiography}
+
+\end{document}

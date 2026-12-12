@@ -1,0 +1,37 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison of Classical and Learning Methods on QuadX-Track Under Nominal and DR+Occlusion Regimes (384 Held-Out Episodes/Seed; Classical$^\dagger$: 3 Test Seeds, Learned: 5 Training Seeds).}
+\label{tab:main_comparison}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & Success (\%) $\uparrow$ & Visible Frac. (\%) $\uparrow$ & Max Dropout (s) $\downarrow$ & Track Err. (m) $\downarrow$ & Collision (\%) $\downarrow$ & Occ. / FoV Steps $\downarrow$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Nominal Plant With Dual-Role Solid Cylinders}} \\
+CV-KF+SE(3)$^\dagger$ & 74.8 $\pm$ 3.1 & 90.0 $\pm$ 0.9 & 2.79 $\pm$ 0.20 & 0.27 $\pm$ 0.01 & 8.1 $\pm$ 0.4 & 69.1 / 47.8 \\
+PPO-Scratch & 71.0 $\pm$ 7.0 & 90.0 $\pm$ 1.2 & 2.19 $\pm$ 0.58 & 0.65 $\pm$ 0.09 & 10.5 $\pm$ 12.4 & 38.2 / 56.2 \\
+BC-PPO & 65.8 $\pm$ 5.9 & 87.1 $\pm$ 4.2 & 2.94 $\pm$ 1.68 & 0.70 $\pm$ 0.38 & 9.0 $\pm$ 16.1 & 33.4 / 91.1 \\
+Residual-PPO & 76.4 $\pm$ 7.0 & 90.8 $\pm$ 1.5 & 2.17 $\pm$ 0.54 & 0.39 $\pm$ 0.05 & 10.0 $\pm$ 12.6 & 52.4 / 43.8 \\
+IMM-Vis-CBF$^\dagger$ & 80.7 $\pm$ 3.3 & 91.9 $\pm$ 1.1 & 2.27 $\pm$ 0.36 & 0.32 $\pm$ 0.00 & 0.0 $\pm$ 0.0 & 96.8 / 0.1 \\
+CV-Vis-CBF$^\dagger$ & 83.1 $\pm$ 4.8 & 92.8 $\pm$ 1.0 & 1.99 $\pm$ 0.33 & 0.29 $\pm$ 0.01 & 0.0 $\pm$ 0.0 & 82.5 / 3.5 \\
+\textbf{RH-Vis-CBF}$^\dagger$ & \textbf{86.7 $\pm$ 5.1} & 94.0 $\pm$ 1.4 & 1.72 $\pm$ 0.41 & 1.49 $\pm$ 0.00 & 0.0 $\pm$ 0.0 & 72.2 / 0.2 \\
+BART-IMM & 81.9 $\pm$ 1.0 & 92.2 $\pm$ 0.3 & 2.13 $\pm$ 0.10 & 0.48 $\pm$ 0.08 & 0.0 $\pm$ 0.0 & 90.0 / 3.3 \\
+\textbf{BART-CV} & 85.1 $\pm$ 0.9 & 93.2 $\pm$ 0.3 & 1.85 $\pm$ 0.11 & 0.41 $\pm$ 0.04 & 0.0 $\pm$ 0.0 & 77.8 / 3.8 \\
+\textbf{BART-RH} & \underline{85.4 $\pm$ 1.1} & 93.9 $\pm$ 0.1 & 1.65 $\pm$ 0.04 & 0.55 $\pm$ 0.05 & 0.0 $\pm$ 0.0 & 72.2 / 0.8 \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: Domain-Randomized Plant ($\pm 20\%$ Thrust, $\pm 15\%$ Mass) With Dual-Role Solid Cylinders}} \\
+CV-KF+SE(3)$^\dagger$ & 74.6 $\pm$ 3.0 & 89.6 $\pm$ 1.4 & 2.93 $\pm$ 0.36 & 0.28 $\pm$ 0.01 & 8.3 $\pm$ 0.4 & 66.9 / 54.5 \\
+PPO-Scratch & 71.1 $\pm$ 6.4 & 90.0 $\pm$ 1.2 & 2.19 $\pm$ 0.56 & 0.65 $\pm$ 0.08 & 10.1 $\pm$ 11.0 & 37.8 / 56.5 \\
+BC-PPO & 65.5 $\pm$ 6.1 & 86.7 $\pm$ 5.0 & 3.03 $\pm$ 1.86 & 0.71 $\pm$ 0.40 & 8.8 $\pm$ 16.2 & 33.2 / 95.3 \\
+Residual-PPO & 76.7 $\pm$ 7.6 & 90.7 $\pm$ 1.4 & 2.21 $\pm$ 0.44 & 0.40 $\pm$ 0.04 & 9.0 $\pm$ 11.8 & 54.2 / 43.6 \\
+IMM-Vis-CBF$^\dagger$ & 81.0 $\pm$ 2.7 & 92.0 $\pm$ 1.0 & 2.25 $\pm$ 0.36 & 0.32 $\pm$ 0.00 & 0.3 $\pm$ 0.5 & 94.4 / 1.5 \\
+CV-Vis-CBF$^\dagger$ & 84.1 $\pm$ 5.0 & 93.0 $\pm$ 0.9 & 1.94 $\pm$ 0.28 & 0.30 $\pm$ 0.01 & 0.3 $\pm$ 0.5 & 81.7 / 2.3 \\
+\textbf{RH-Vis-CBF}$^\dagger$ & \textbf{86.7 $\pm$ 5.1} & 93.8 $\pm$ 1.3 & 1.77 $\pm$ 0.38 & 1.49 $\pm$ 0.00 & 0.0 $\pm$ 0.0 & 73.1 / 1.5 \\
+BART-IMM & 81.6 $\pm$ 1.1 & 92.2 $\pm$ 0.3 & 2.13 $\pm$ 0.08 & 0.48 $\pm$ 0.07 & 0.3 $\pm$ 0.3 & 89.9 / 3.2 \\
+\textbf{BART-CV} & 85.4 $\pm$ 0.9 & 93.3 $\pm$ 0.3 & 1.82 $\pm$ 0.11 & 0.41 $\pm$ 0.04 & 0.3 $\pm$ 0.2 & 76.5 / 3.6 \\
+\textbf{BART-RH} & \underline{85.6 $\pm$ 0.8} & 93.8 $\pm$ 0.1 & 1.68 $\pm$ 0.04 & 0.55 $\pm$ 0.05 & 0.0 $\pm$ 0.0 & 72.5 / 1.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
